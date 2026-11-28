@@ -2,3 +2,4 @@
 /train_shaoxing_raw_models.py -text
 /requirements_shaoxing_raw.txt -text
 /results_shaoxing_raw/** -text
+/results_shaoxing_feature_models/** -text

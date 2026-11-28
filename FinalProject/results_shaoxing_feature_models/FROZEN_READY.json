@@ -1,0 +1,8 @@
+{
+  "timestamp_utc": "2026-11-28T20:56:24Z",
+  "model_count": 25,
+  "model_manifest_sha256": "7a168926c16c86a43a98224f4bf613e7be8de0c2c50ce0410548fb72bf800d3e",
+  "run_config_sha256": "453cfe3ae55871a28fb6e5a3dc5038ad856310b2a21ae6ad0d60cb8a17ba55d1",
+  "script_sha256": "14b51cc56e53790de244af0052972d34eb361cf18db8e799ff42d3945571cb9c",
+  "test_feature_tables_read": false
+}

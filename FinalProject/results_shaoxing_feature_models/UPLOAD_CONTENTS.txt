@@ -1,0 +1,5 @@
+Test results for 25 models (LR, RF, histogram gradient boosting, PCA+KNN, kernel SVM) at 2, 4, 6, 8 and 10 seconds.
+Each model was evaluated on the same 1,978 frozen Shaoxing test records.
+
+Included: test summaries, per-class metrics, report, all test predictions and confusion matrices, run configuration, selected parameters, freeze/evaluation markers, model checksum manifest, and the exact training-script snapshot.
+Saved model weights and full development CV artifacts remain in the local completed run and are not part of this test-results upload.
