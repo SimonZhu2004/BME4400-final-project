@@ -1,0 +1,21 @@
+{
+  "script": "src/predict_test.py",
+  "step": "PRD \u00a75 B3",
+  "git": {
+    "commit": "78acd777523a3eedb3f523ba33a378db592c1bbc",
+    "dirty": false
+  },
+  "models_manifest_sha256": "93a955ead04487d921ae8b1cc2ddd602391c5e7a73c27661acd04075a553e972",
+  "test_tables_manifest_sha256": "aeaa6b0a703900c0c42353fff494ed1f962967efb659818ad527afb7550a23b4",
+  "raw_predictions": "results_shaoxing_raw/test/*/predictions.csv (amendment 7)",
+  "n_boot": 2000,
+  "seed": 4400,
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2"
+  },
+  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "seconds": 7.8
+}

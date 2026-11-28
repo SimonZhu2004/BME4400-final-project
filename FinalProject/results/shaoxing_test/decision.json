@@ -1,0 +1,71 @@
+{
+  "site": "Shaoxing test set (1,978 units); intervals: paired class-stratified bootstrap, 2,000 resamples, seed 4400",
+  "part1_window_loss": {
+    "verdict": "weakened",
+    "non_increasing_10_to_2": {
+      "M_feat": true,
+      "M_raw": false
+    },
+    "L2_ci_above_0": {
+      "M_feat": true,
+      "M_raw": false
+    },
+    "L(2)_M_feat": [
+      0.307394633290665,
+      0.25584454450636357,
+      0.3580795330635326
+    ],
+    "L(2)_M_raw": [
+      0.00049887295656037,
+      -0.04947529447511681,
+      0.051030097231740054
+    ]
+  },
+  "part2_which_rhythm_loses_most_M_feat": {
+    "verdict": "supported",
+    "drops": {
+      "SI": 0.5949367088607594,
+      "AFIB": 0.202247191011236,
+      "AFL": 0.125
+    },
+    "SI_minus_AFL": [
+      0.46993670886075944,
+      0.32090765247410813,
+      0.616657077100115
+    ]
+  },
+  "part3_raw_vs_features": {
+    "verdict": "supported",
+    "dG": [
+      0.30689576033410465,
+      0.2351033356606891,
+      0.3760573439917595
+    ],
+    "G_by_T": {
+      "2": 0.28312548755942296,
+      "4": -0.08604103903492322,
+      "6": -0.04223773074221093,
+      "8": -0.03229421221172035,
+      "10": -0.02377027277468169
+    }
+  },
+  "F1_check (does not decide, PRD \u00a77)": {
+    "part1": "supported",
+    "part2": "supported",
+    "part3": "supported"
+  },
+  "secondary_and_exploratory_part1 (do not decide)": {
+    "M_HR": "weakened",
+    "LR": "supported",
+    "MLP": "supported",
+    "MiniRocket": "supported",
+    "RF": "supported",
+    "SVM": "supported"
+  },
+  "caveats": [
+    "M_raw and MiniRocket deviate from PRD \u00a75 as listed in amendment 7 (final CNN epochs, single seed, Ridge alpha grid, package versions); \u0394G uses M_raw as run.",
+    "The CNN seed 4401 / 4402 spread (PRD \u00a77) was not produced.",
+    "RF and SVM were added after Stage A results were seen (amendment 11): exploratory only.",
+    "M_HR is built on our heart-rate estimate, which fails the 95% check (amendments 4\u20135)."
+  ]
+}
