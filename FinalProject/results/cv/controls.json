@@ -1,0 +1,41 @@
+{
+  "note": "Stage A, development CV (pooled OOF). The Shaoxing test set decides the claim (PRD \u00a79).",
+  "negative_control": {
+    "what": "M_feat, selected T=10 config, trained on labels shuffled with np.random.default_rng(4400).permutation",
+    "config": "learning_rate=0.05;max_leaf_nodes=15;max_iter=200",
+    "R3": 0.15769331775800646,
+    "macro_recall": 0.20658560380551808,
+    "criterion": "R3 < 0.25 (chance about 0.17)",
+    "pass": true
+  },
+  "floor": {
+    "M_HR_R3_T10": 0.34966494666211156,
+    "M_feat_R3_T10": 0.7369112808509047,
+    "M_feat_exceeds_floor": true,
+    "M_raw_R3_T10_devCV": 0.7738596788127595,
+    "M_raw_exceeds_floor": true,
+    "M_raw_source": "results_shaoxing_raw/selected_configs.json (amendment 7)",
+    "M_HR_R3_by_T": {
+      "T2": 0.26471566894359694,
+      "T4": 0.28503484905433557,
+      "T6": 0.3256275819347336,
+      "T8": 0.34411797105803416,
+      "T10": 0.34966494666211156
+    },
+    "pass": true
+  },
+  "majority_class": {
+    "what": "always SB",
+    "R3": 0.0,
+    "accuracy": 0.3932229106081679,
+    "criterion": "R3 = 0 by definition",
+    "pass": true
+  },
+  "crop_identity": {
+    "what": "T=10 crop equals the full record",
+    "checked_by": "tests/test_features.py::test_crop_is_first_T_seconds",
+    "pass": null,
+    "note": "run pytest; not checked by this script"
+  },
+  "all_pass": true
+}

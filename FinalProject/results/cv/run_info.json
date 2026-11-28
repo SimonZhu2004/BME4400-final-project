@@ -1,0 +1,35 @@
+{
+  "script": "src/train_features.py",
+  "seed": 4400,
+  "windows": [
+    2,
+    4,
+    6,
+    8,
+    10
+  ],
+  "jobs": 8,
+  "input_sha256": {
+    "splits/shaoxing_dev_folds.csv": "252f3eed531bee991abf774adaa82ecdd924e511bf426ade619fcce006047b28",
+    "splits/shaoxing_test_ids.csv": "2c95db54fdc3d65e611b0a8c8c7ea1f0e867dfdf4d545f982eb30945757c9d8a",
+    "features/tables/features_dev_T2.csv": "e9492c55cf7c33662236801cfb6afca9b758569d5cb95381271e810e8a12dd15",
+    "features/tables/features_dev_T4.csv": "02edb9d616e4ec2eea7159e78394ecd2147510922a4421a68170d7eb7c420a9e",
+    "features/tables/features_dev_T6.csv": "e9ada4d3d2fdbf891d9c3359d73e16f18d8ef1db29f6cb8ddbb248d0bb53124b",
+    "features/tables/features_dev_T8.csv": "8b89c15afedea04ac4517920d88a099535064917ccf92cb9d1c30f36120301c6",
+    "features/tables/features_dev_T10.csv": "3004d3c6cff51aa31218af6e7ef4742566e90dc106274dfdcd1f7d89e88ffe02"
+  },
+  "git": {
+    "commit": "74961e810ef98324dacc52e584bc6d4952f0e9a2",
+    "dirty": false
+  },
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.7.2"
+  },
+  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "seconds": 422.1,
+  "convergence_warnings": {}
+}
