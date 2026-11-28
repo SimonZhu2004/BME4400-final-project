@@ -92,6 +92,22 @@ python src/feature_qc.py              # heart-rate check etc. -> results/feature
 
 Do not run `--split test` until PRD §5 step B3.
 
+**Models.** Feature-table models (M_HR, M_feat, LR, MLP, RF, SVM); the
+raw-signal models (CNN, MiniRocket) are in `train_shaoxing_raw_models.py` and
+`results_shaoxing_raw/` (PRD amendment 7).
+
+```text
+python src/train_features.py          # Stage A: 5-fold CV on the development set -> results/cv/
+python src/freeze_feature_models.py   # B1-B2: refit on all development units -> results/models/ (commit before B3)
+python src/features.py --split test   # B3: test-set feature tables
+python src/predict_test.py            # B3: predict the test set once -> results/shaoxing_test/
+```
+
+`results/shaoxing_test/model_comparison.md` holds every model's development-CV
+and test-set results and the PRD §9 decision. `predict_test.py` refuses to run
+if `results/shaoxing_test/predictions.csv` already exists: the test set is
+predicted once.
+
 **5. Evidence boundary.** Before every commit:
 
 ```text
