@@ -17,6 +17,11 @@ Do not delete a section that does not apply. Keep the heading and write:
 | 4 | 2026-11-25 | §4 item 5 | Heart-rate check **fails**: 94.2% < 95% | Eight NeuroKit R-peak detectors compared on 1,800 development units (`src/qc_rpeak_detectors.py`, `results/features/qc_rpeak_detectors.csv`); the default `neurokit` detector is best (94.1% on the sample). Errors: one extra peak in some SB records, missed peaks in some AFIB / AFL records. An amplitude filter on R peaks made it worse at every threshold tried (0.3–0.6 × median). |
 | 5 | 2026-11-25 | §4 item 5, §9 | **Decision on amendment 4: proceed.** The check stays recorded as failed (94.2% < 95%); the 95% threshold is not lowered. The team accepts the deviation and narrows what M_HR can show (VCM §6) | The shortfall is in AFIB (87.8%) and AFL (86.0%), which the claim separates mainly by RR irregularity and atrial activity, not by rate; sinus classes agree for 94–99%. No available detector does better. Consequence: wherever M_HR or the gain over M_HR is reported, it is stated that heart rate disagrees with `VentricularRate` by more than 5 bpm in 12–14% of AFIB / AFL development units, so M_HR is a floor built on our heart-rate estimate, not on the recorded rate |
 | 6 | 2026-11-25 | §5 A3, §10, §15 | Feature tables are committed in the repository, under `results/features/tables/`, instead of `DATA/derived/` | Team decision, so every teammate uses the same tables without rerunning the extraction. They are derived values (16 numbers per record and window), not raw recordings; the evidence-boundary check still passes. Only the **development** tables are committed now; the test tables are computed and committed at step B3 |
+| 7 | 2026-11-28 | §3, §5 A4–B3, §7, §11, order of commits | **Raw-signal models were run out of order; their results are kept.** `train_shaoxing_raw_models.py` (commit `e3699ab`, 2026-11-26, outputs in `results_shaoxing_raw/`) ran Stage A, B1, B2 and **B3** for M_raw and MiniRocket before Stage A of the feature models and before a joint B2 commit. Those Shaoxing test predictions are the one B3 for M_raw and MiniRocket; they are **not rerun** (§14). That run differs from §5 in: (a) the final CNN is trained on all 7,909 development units for the median of the five folds' best epochs, with no 10% early-stopping set (B1); (b) only seed 4400, so the seed 4401 / 4402 spread (§7) does not exist yet; (c) fold *k*'s fits use seed 4400 + *k* (§3); (d) MiniRocket's Ridge alphas are 10⁻³ … 10³ in 7 steps instead of `np.logspace(-3, 3, 10)`; the selected alpha is 10³, the upper edge, in every fold at every T; (e) Windows, SciPy 1.16.3 and PyTorch 2.15.0 instead of the pins 1.18.1 / 2.14.1 (§11), determinism "warn". It used the committed split (all three SHA-256 equal §4 item 3) and read no Ningbo file | Team decision 2026-11-28: rerunning would predict the test set a second time, which §14 forbids. **Consequence:** the raw-model Shaoxing test results were seen before the feature models were tuned. The feature models' grid, selection rule and inputs (§5 A3–A5) are unchanged since 2026-11-25; the only later addition is the exact MLP resampling form (amendment 9), which does not depend on any result. The feature models are frozen (B2) and predict the test set (B3) in their own commits, by a separate script. Deviations (a)–(e) are stated wherever M_raw or MiniRocket results are reported; ΔG (§9 part 3) is computed with M_raw as run |
+| 8 | 2026-11-28 | §5 B2, C1, §15 | **Model files are kept in the repository**: `results/models/shaoxing_dev/` (B2) and `results/models/shaoxing_all/` (C1), with their manifests; the raw-model files of amendment 7 stay in `results_shaoxing_raw/models/` with `results_shaoxing_raw/model_manifest.json` | Team decision, so teammates use the same frozen models without retraining. Model files are fitted parameters (about 1 MB each), not recordings; the evidence-boundary check still passes |
+| 9 | 2026-11-28 | §5 A4, A5, §10 | Exact form of the MLP class balancing: in each training set, every class is drawn **with replacement up to the size of the largest class** (`sklearn.utils.resample(replace=True, random_state=4400)`); validation folds are never resampled. Stage A selection ties keep the earlier configuration in grid order. Stage A outputs for the feature models are written by `src/train_features.py` to `results/cv/`; `oof_predictions.csv` holds the **selected** configuration per model and T (every configuration's per-fold and pooled metrics are in `metrics.csv`) | §5 A4 said "resampled to equal class counts" without saying up or down; down-sampling to the smallest class (SI, about 254 per training set) would discard most SB rows. Fixed before any feature model was fitted |
+| 10 | 2026-11-28 | §8 | **Positive control removed**, after it was run and **failed** | First Stage A run (`src/train_features.py`, `results/cv/controls.json` before this amendment): M_HR at T = 10 gave macro recall over SR / SB / ST = 0.716 < 0.90 (SR 0.38, SB 0.93, ST 0.83); 614 of 1,460 SR units were predicted SI. Diagnosis on the development set: heart rate does separate the rate classes (60 / 100 bpm rule on `hr`: SR 0.979, SB 0.944, ST 0.986; M_HR fitted on SR / SB / ST only: 0.972), but the six-class M_HR cannot, because SR and SI have the same rate (median 74 vs 72 bpm) and balanced class weights give each SI unit about 4.6 times the weight of an SR unit. The control as written therefore did not test what it was meant to test. Team decision: remove it rather than redefine it. This is stated as a change made after seeing the result. The first run also printed the development-CV R3 of every model before the control was diagnosed; development CV decides nothing (§9) |
+| 11 | 2026-11-28 | §5 A4, §9 | **Two exploratory feature models added**, after the first Stage A results were seen: random forest, `RandomForestClassifier(n_estimators=500, class_weight="balanced", random_state=4400)`, NaN passed through, grid `max_features` ∈ {"sqrt", 0.5} × `min_samples_leaf` ∈ {1, 5} (4); RBF SVM, `Pipeline(SimpleImputer(strategy="median"), StandardScaler(), SVC(kernel="rbf", gamma="scale", class_weight="balanced", probability=True, random_state=4400))`, `C` ∈ {0.1, 1, 10, 100} (4); prediction = argmax of the Platt probabilities. Same folds, selection rule and outputs as LR and MLP | Team request, to see whether other model families do better on the same 16 features. Because they were added after M_feat, LR and MLP results were seen, they are **exploratory**: they are reported beside the secondary models, decide nothing (§9), and do **not** replace M_feat as the main feature model. Logistic regression was already in the plan (LR); linear regression is not a classifier and is not added |
 
 ---
 
@@ -143,7 +148,7 @@ A4. **Models.** All balanced across classes, no age or sex, seed 4400.
 | M_HR (floor) | heart rate only | `sklearn.ensemble.HistGradientBoostingClassifier(class_weight="balanced")` | none; defaults |
 | **M_feat (main)** | 16 features, NaN passed through | `HistGradientBoostingClassifier(class_weight="balanced")` | `learning_rate` ∈ {0.05, 0.1}, `max_leaf_nodes` ∈ {15, 31}, `max_iter` ∈ {200, 400} (8) |
 | LR (secondary) | 16 features | `Pipeline(SimpleImputer(strategy="median"), StandardScaler(), LogisticRegression(class_weight="balanced", max_iter=5000))` | `C` ∈ {0.01, 0.1, 1, 10} (4) |
-| MLP (secondary) | 16 features | `Pipeline(SimpleImputer(strategy="median"), StandardScaler(), MLPClassifier(early_stopping=True, max_iter=500))`; training rows resampled to equal class counts (`sklearn.utils.resample`), since `MLPClassifier` has no class weights | `hidden_layer_sizes` ∈ {(64,), (64, 32)}, `alpha` ∈ {1e-4, 1e-3} (4) |
+| MLP (secondary) | 16 features | `Pipeline(SimpleImputer(strategy="median"), StandardScaler(), MLPClassifier(early_stopping=True, max_iter=500))`; training rows resampled with replacement so every class has the size of the largest class (`sklearn.utils.resample`, amendment 9), since `MLPClassifier` has no class weights | `hidden_layer_sizes` ∈ {(64,), (64, 32)}, `alpha` ∈ {1e-4, 1e-3} (4) |
 | **M_raw (main)** | raw 12-lead crop at 250 Hz | PyTorch 1D CNN (below) | learning rate ∈ {1e-3, 3e-4} (2) |
 | MiniRocket (secondary) | raw 12-lead crop at 250 Hz | `sktime.transformations.panel.rocket.MiniRocketMultivariate(random_state=4400)` → `StandardScaler` → `RidgeClassifierCV(alphas=np.logspace(-3, 3, 10), class_weight="balanced")` | none (alpha chosen internally) |
 
@@ -159,13 +164,13 @@ A5. **CV.** For each T and each model configuration: train on 4 folds, predict t
 
 B1. For each T and each model: refit the selected configuration on the whole development set (CNN: 10% of it as the early-stopping validation set). Train the CNN with seeds 4400, 4401 and 4402; the test uses seed 4400, and the other two give the spread (§7).
 
-B2. **Freeze.** Save models under `DATA/models/shaoxing_dev/`, write their SHA-256 to `results/models/manifest_dev.json`, commit.
+B2. **Freeze.** Save models under `results/models/shaoxing_dev/` (amendment 8), write their SHA-256 to `results/models/manifest_dev.json`, commit.
 
 B3. Predict the Shaoxing test set at every T, once, by one script, committed separately.
 
 **Stage C: all Shaoxing → Ningbo, once**
 
-C1. For each T and each model: refit the configuration selected in A5 on **all 9,887** Shaoxing units (CNN seed 4400; 10% early-stopping validation). No setting is changed. Save under `DATA/models/shaoxing_all/`, write `results/models/manifest_all.json`, commit.
+C1. For each T and each model: refit the configuration selected in A5 on **all 9,887** Shaoxing units (CNN seed 4400; 10% early-stopping validation). No setting is changed. Save under `results/models/shaoxing_all/` (amendment 8), write `results/models/manifest_all.json`, commit.
 
 C2. **Unseal Ningbo.** Only after C1 is committed: `python src/download_ecg_arrhythmia.py --part 2 --unseal-part2`. Record the date and commit hash in §15.
 
@@ -220,7 +225,7 @@ All run through the same code path as the real analysis.
 | Floor | M_HR at every T | reported; M_feat and M_raw must exceed it at 10 s for any comparison to mean anything |
 | Majority class | always SB | R3 = 0 by definition; reported |
 | Negative control | M_feat trained on **shuffled labels** (seed 4400), Stage A, T = 10 | R3 < 0.25 (chance ≈ 0.17) |
-| Positive control | M_HR, Stage A, T = 10 | macro recall over SB / SR / ST ≥ 0.90, since those labels are rate thresholds |
+| ~~Positive control~~ | ~~M_HR, Stage A, T = 10~~ | **Removed by amendment 10** (was: macro recall over SB / SR / ST ≥ 0.90) |
 | Crop identity | T = 10 crop | equals the full record, sample for sample |
 
 ## 9. Decision rule
@@ -252,6 +257,8 @@ Under `results/` (committed):
 | `cv/metrics.csv` | `model, config, T, fold (or "pooled"), metric, value` |
 | `cv/selected_configs.json` | selected configuration per model and T |
 | `cv/controls.json` | §8 results with pass / fail |
+| `cv/summary.csv`, `cv/confusion_matrices.csv`, `cv/run_info.json` | pooled metrics per configuration; confusion matrices of the selected configurations; input hashes, versions, convergence warnings (amendment 9) |
+| `../results_shaoxing_raw/` | M_raw and MiniRocket, Stage A–B3, in that script's own format (amendment 7) |
 | `models/manifest_dev.json`, `models/manifest_all.json` | model file names, SHA-256, settings, commit |
 | `shaoxing_test/predictions.csv`, `metrics.csv`, `bootstrap.csv` | Stage B |
 | `ningbo/unit_check.json` | C4 |
@@ -325,6 +332,6 @@ Not allowed without amending this PRD first:
 
 ## 15. Protected-evidence boundary
 
-- Raw records, figshare files and model files stay in `~/bme4191_ecg/` (outside the repository). Feature tables are in the repository (amendment 6); the test-set tables are added only at step B3. `.gitignore` blocks `*.hea`, `*.mat`, `*.dat`. `python checks/check_evidence_boundary.py` must pass before every commit.
+- Raw records and figshare files stay in `~/bme4191_ecg/` (outside the repository). Feature tables (amendment 6) and model files (amendment 8) are in the repository; the test-set tables are added only at step B3. `.gitignore` blocks `*.hea`, `*.mat`, `*.dat`. `python checks/check_evidence_boundary.py` must pass before every commit.
 - Signal values are not pasted into AI chats; scripts read them locally.
 - **Ningbo (part 2) stays unread until the C1 model manifest is committed.** It is then downloaded with `--part 2 --unseal-part2`. Date and commit of the unsealing: _to be filled in at step C2._
