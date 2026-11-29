@@ -1,4 +1,8 @@
-# AI-Use Appendix — Project 5
+# AI-Use Appendix — BME4400 Final Project
+
+Entries 1–7 come from the earlier BME 4191 Project 5 on the same dataset. They
+were moved here with the repository (commit `468d17d`) and are unchanged.
+Entries 8 onward are the BME4400 final project.
 
 **Fill this in as you work, and commit it with your work.** It records what
 your AI interactions actually *contributed*.
@@ -151,3 +155,203 @@ happened. If you used no AI assistance at all, say so here instead.
   - Row *k* ↔ JS*k* spot checks: JS00001 against its `.hea`; JS00003 and JS00028 are SA and have no part-1 file; JS00081 is 90 in figshare and 89 in its header.
   - U9 counts with COUNTIFS: SB < 60 bpm 3,868; SR 60–100 bpm 1,821; ST > 100 bpm 1,564.
   - Re-ran `src/figshare_check.py`; `summary.json` matches the SHA-256 in DRA §11.
+
+## BME4400 Final Project entries
+
+All entries below used Claude Code (Claude Opus 5.5, model id `claude-opus-5-5`) in the VS Code extension. Prompts were partly in Chinese and are given as English generalizations. Fields marked _to fill in_ need my own words.
+
+### Entry 8 — Repository set-up and clearing the Project 5 content
+
+- **Date:** 2026-11-25.
+- **Purpose:** Put the Project 5 files into the team repository (SimonZhu2004/BME4400-final-project) and remove what belonged to the old project.
+- **Inputs provided to the AI:** The local `BME4400/` folder, which held two git repositories: the team repository and a standalone `FinalProject/` copy.
+- **Prompts:**
+  1. "There are two repos in the folder; which one is linked to the SimonZhu2004 repo? Remove the other one."
+  2. "Commit and push the documents now."
+  3. "Change the README. It is a different project, so remove everything and keep only the dataset description. The name is BME4400 Final Project."
+  4. "Also change the VCM: remove the claims and keep the dataset description. Follow the template."
+  5. "Add `report/` back, but remove the P5 checkpoint file from the repo."
+- **Contribution:**
+  - The AI moved the standalone `FinalProject/` folder to the Trash; its 9 commits of history were lost, but its files were identical to the copy in the team repository. It committed all 34 files (`468d17d`).
+  - It replaced `README.md` with a dataset description (`92c1e55`, `ceaa6d5`).
+  - It reduced `vcm/VCM.md` to the dataset description on the template skeleton, with the claim sections marked not applicable (`221f96f`, `86c3b2f`).
+  - It removed `report/P5_checkpoint_VCM_DRA.md` (`17c18b4`).
+- **Disposition:** Accepted.
+- **Verification:** The AI confirmed that the push succeeded after rebasing onto a teammate's upload (`BME4400_pitch(1).pptx`, untouched). _My own checks: to fill in._
+
+### Entry 9 — Choosing the question; VCM v1
+
+- **Date:** 2026-11-25.
+- **Purpose:** Choose a classification question about recording length and write VCM v1.
+- **Inputs provided to the AI:** The dataset description in the VCM and my teammate's `lead duration sweep` idea file (commit `edea921`).
+- **Prompts:**
+  1. "Based on the dataset description, what is a good classification project? We want to see whether shortening the recordings (1–2 s vs 10 s) changes accuracy; what to classify is open."
+  2. "Look at my teammate's lead/duration sweep idea."
+  3. "My proposal: compare time windows, and fitting on raw data vs on a feature table; write VCM v1."
+  4. "Windows are 2, 4, 6, 8, 10 s; use my teammate's model suggestions."
+  5. "OK, write the VCM and push."
+- **Contribution:**
+  - The AI first proposed a four-class design (SR/SB/ST merged) with 1–10 s windows. It then reviewed the teammate's plan: the window grid, derived limb leads, AFIB at short windows, SI label validity in short crops, group-wise CV and test-set power.
+  - It wrote VCM v1 (`731474c`): the question (six rhythms, windows 2–10 s, raw-signal vs feature-table models), the three-part expectation, and R3 (mean recall of SI, AFIB, AFL) as the primary metric. SB/SR/ST were not counted as evidence because their labels are rate thresholds.
+  - It set one deciding model pair (gradient-boosted trees vs 1D CNN), with LR, MLP and MiniRocket as secondary models and M_HR as the floor.
+  - The AI proposed seed 4400, the tuning budget and ΔG = G(2 s) − G(10 s) as the part-3 quantity.
+- **Disposition:** I chose the question (time windows × raw vs feature models), the windows (2, 4, 6, 8, 10 s) and the teammate's model list. I rejected the AI's four-class merge and its 1 s window. _§7 (independent commitment) to confirm in my own words._
+- **Verification:** _to fill in._
+
+### Entry 10 — PRD v0, VCM v2, the feature list and F1
+
+- **Date:** 2026-11-25.
+- **Purpose:** Write the procedure (PRD) and bring the VCM in line with it.
+- **Inputs provided to the AI:** VCM v1, the PRD template and the DRA.
+- **Prompts:**
+  1. "Write the plan. Initial idea: test accuracy on folds of the first site at the longest window, then see differences as windows shorten, then fit on the whole dataset and test on the second site."
+  2. Correction: "That's not what I meant. Train new models on the first 2, 4, 6, 8 s of the data, test with 80% folds, and keep 20% of Shaoxing as the test set."
+  3. "How is the feature table extracted, and which features?" / "Raw data can be fitted too, right? With which models?"
+  4. "We train on Shaoxing and only test on Ningbo? How long does fitting on Shaoxing take?"
+  5. "For accuracy, also use F1."
+- **Contribution:**
+  - The AI's first PRD trained only at 10 s and tested on shorter crops. After my correction it rewrote the PRD (`b07c2ca`):
+    - one model per window, trained on the first T s;
+    - 5-fold CV on the 80% development set;
+    - the 20% Shaoxing test set predicted once (Stage B);
+    - Ningbo kept sealed until the models are frozen (Stage C).
+  - It wrote VCM v2 to match the PRD.
+  - It specified the feature table (NeuroKit2 on leads II and V1: RR, P-wave, atrial-spectrum and QRS features) and the CNN and MiniRocket inputs and architecture.
+  - It gave rough run-time estimates, which it labelled as unmeasured.
+  - It added F1 as a secondary metric (`6488128`): per-class F1, F1-3, macro F1, and parts 1–3 recomputed with F1.
+- **Disposition:** The design is mine (prompt 2). I accepted the feature list and F1 as secondary; R3 stayed primary. _to fill in._
+- **Verification:** _to fill in._
+
+### Entry 11 — Reproducibility: environment, stratified split, seeds
+
+- **Date:** 2026-11-25.
+- **Prompt:** "Make sure every teammate can reproduce everything from the PRD and VCM: a split stratified by label, a specified environment, random seeds."
+- **Contribution (`366c087`):**
+  - **Environment:** `environment.yml` pins every package (environment `bme4400-final`, adding neurokit2, pytorch and sktime). The AI dry-run-solved it for macOS, Linux and Windows and wrote a macOS lock file. `checks/check_environment.py` checks the exact versions.
+  - **Split:** `src/make_split.py` writes the stratified split and 5 folds (seed 4400) and checks every count. The AI reran it and got identical hashes.
+  - **Seeds:** a PRD §3 table lists every random source.
+  - **README:** a "How to reproduce" section.
+  - **New finding:** the split script found a 14th identical pair (SI JS02561 = JS04771). JS04771 was dropped by the existing rule, giving 9,887 units (PRD amendment 1).
+- **Disposition:** Accepted.
+- **Verification:** `make_split.py` rerun gives no `git status` change; `check_environment.py` all PASS. _My own checks: to fill in._
+
+### Entry 12 — Feature extraction and QC; heart-rate check decision; tables committed
+
+- **Date:** 2026-11-25.
+- **Prompts:**
+  1. "Start implementing the feature data table generation."
+  2. "Record these."
+  3. "Choose option 1; commit and push."
+  4. "Run it and put the feature tables in the repo."
+- **Contribution:**
+  - The AI wrote `src/features.py` (16 features per window, computed only from the first T s), `src/feature_qc.py`, `src/qc_rpeak_detectors.py` and 18 tests. It ran the extraction on the 7,909 development units.
+  - It made two changes after looking at development-set QC, recorded as PRD amendments 2–3:
+    - heart rate computed from the mean RR instead of the median;
+    - DWT delineation features (which "found" P waves in AFIB) replaced by a per-lead P-region beat-to-beat correlation, `p_consistency` (24 → 16 features).
+  - The heart-rate check failed (94.2% < 95%; AFIB 87.8%, AFL 86.0%). The AI offered two options; I chose option 1 (proceed, keep the check recorded as failed, narrow what M_HR can show). This is recorded in amendments 4–5 (`5417e46`).
+  - The development tables were committed in the repository (amendment 6, `623244a`), byte-identical to the first run. The test tables were not computed.
+- **Disposition:** I chose option 1. The two feature changes were AI proposals made after seeing development data, and are recorded as amendments. _to fill in._
+- **Verification:** 18 tests pass; rerun hashes are equal; `feature_qc.py` reproduces 94.2%. _My own checks: to fill in._
+
+### Entry 13 — Stage A for the feature models; positive control removed; RF and SVM added
+
+- **Date:** 2026-11-28.
+- **Inputs provided to the AI:** The repository after my teammates' uploads: Simon's `train_shaoxing_raw_models.py` and `results_shaoxing_raw/` (`e3699ab`), and Qian's branch. Also the committed development feature tables.
+- **Prompts:**
+  1. "What did my teammates upload?" / "What's next? Have the feature-table models been trained?"
+  2. "Write the amendment, keep the models in the repo, write `train_features.py` first and run Stage A."
+  3. "Remove the positive control, don't change anything my teammates have uploaded. What models are we using?"
+  4. "Try other models like random forest, SVM, linear/logistic regression?"
+  5. "Commit."
+- **Contribution:**
+  - The AI found that Simon's raw-model run had already done Stage A to B3 for the CNN and MiniRocket. It wrote amendment 7: keep that run as the single B3 for M_raw and MiniRocket and list its deviations (a)–(e), including only one CNN seed.
+  - It wrote amendment 8 (model files kept in the repository) and amendment 9 (exact MLP resampling; output paths).
+  - It wrote `src/train_features.py` with tests: 5-fold CV for M_HR, M_feat, LR and MLP, plus the negative, floor and majority controls. Results go to `results/cv/` (`74961e8`, `de6af37`).
+  - The positive control failed: M_HR gave macro recall 0.716 over SR/SB/ST. The AI diagnosed the cause: SR and SI have the same rate, and balanced class weights push SR units to SI. On my instruction it was removed (amendment 10), recording honestly that this happened after the failure.
+  - On my request the AI added RF and SVM as exploratory models (amendment 11).
+- **Disposition:** The decisions to remove the positive control and add RF and SVM were mine. Teammates' files were not modified. _to fill in._
+- **Verification:** The tests pass; the negative control is at chance. _My own checks: to fill in._
+
+### Entry 14 — Freezing the models and predicting the Shaoxing test set once (B2–B3)
+
+- **Date:** 2026-11-28.
+- **Prompts:**
+  1. "Record all the other models' performance, as well as on the test set; we will include this in the report."
+  2. "Merge to main and push."
+- **Contribution:**
+  - The AI wrote `src/freeze_feature_models.py`, which refits the selected configurations on all development units, and committed the models and manifest before any test feature was computed (`7d5c289`, `124f597`).
+  - It computed the test feature tables (`78acd77`).
+  - It wrote `src/predict_test.py` and its tests (`2036754`). The script checks model hashes, predicts once, refuses to rerun, runs the paired class-stratified bootstrap (2,000 resamples, seed 4400) and applies the §9 rule.
+  - It ran the script for all 8 models (`067c258`). `results/shaoxing_test/model_comparison.md` holds development-CV and test results for every model.
+  - It merged `origin/main` (Simon's `9e9823a`) with a merge commit and pushed.
+- **Disposition:** Accepted. _to fill in._
+- **Verification:** Model hashes were checked against the committed manifest before prediction. Test R3 for M_feat runs from 0.451 at 2 s to 0.758 at 10 s. _My own checks: to fill in._
+
+### Entry 15 — Reporting Simon's feature run beside ours; run names; CNN rerun deferred
+
+- **Date:** 2026-11-28.
+- **Prompts:**
+  1. "Take Simon's results together with our results; mention that they are two separate runs. The files in bme4191 are different projects on the same dataset. We can rerun the CNN."
+  2. Answer to the AI's question on how to rerun the CNN: "Don't run now."
+  3. "Name our models model_jinze and model_simon; what is the next step?"
+- **Contribution:**
+  - The AI wrote amendment 12 and `src/combine_runs.py`. Every Shaoxing test result now sits in `all_runs_comparison.{csv,md}`, labelled model_jinze, model_simon (raw signal) or model_simon (features); the separate feature run decides nothing (`8f40efb`, `c93d66f`).
+  - It found that Simon's run used test tables with different hashes but the same rows and NaN counts. LR is identical between the runs, and GB is within 0.014 of M_feat.
+  - It flagged the CNN's 2 s anomaly (R3 0.734 at 2 s vs 0.561 at 4 s) as the result driving part 3, and offered a rerun. I deferred it.
+  - It did not read the `~/bme4191_ecg/derived/` files of other projects.
+- **Disposition:** The run labels and the decision not to rerun the CNN are mine. _to fill in._
+- **Verification:** `combine_runs.py` asserts that its run 1 and run 2 intervals equal `bootstrap.csv`. _My own checks: to fill in._
+
+### Entry 16 — Ningbo external test with the Stage B models (C2–C5)
+
+- **Date:** 2026-11-28.
+- **Prompts:**
+  1. "Change the plan: just run the Ningbo data on the Stage B models."
+  2. "Start doing the Ningbo data."
+  3. "We decided to combine AFIB and AF in the Ningbo data, which means the model is correct if it gives AFIB or AF."
+- **Contribution:**
+  - **Amendment 13**, committed before this project read any part-2 file: Ningbo is predicted with the Stage B models and C1 (refit on all Shaoxing units) is dropped. The part-2 files were already on disk from another project; the AI re-verified them against SHA256SUMS rather than downloading them again.
+  - **Unit list (`src/ningbo_units.py`):** 31,368 Ningbo units (SR 5,846, SB 11,883, ST 4,881, SI 1,313, AFIB 0, AFL 7,445), with checks and `--split ningbo` feature tables (`cf00ac7`, `7194b32`, `3b23bb1`, `a6af55d`).
+  - **Amendment 14:** with AFIB absent, Ningbo R3 is computed over SI and AFL.
+  - **Amendment 15**, written from my team's decision before any prediction: AFIB and AFL are merged into one class AF/AFL at Ningbo. Unmerged R3 is kept as a secondary result (`R3_strict`).
+  - **numba:** MiniRocket needed numba, which was missing from the pins. The AI installed numba 0.62.1 after a dry run and pinned it.
+  - **Prediction script:** the AI wrote `src/predict_ningbo.py` and its tests. The script reuses Simon's `preprocess_crop` and `build_cnn` without changing them, predicts once and refuses to rerun (`c86ee3c`).
+  - **Results (`c04e0ee`):** M_feat R3 runs from 0.520 to 0.876; ΔG = 0.410 [0.388, 0.432]; site gaps are within ±0.05. Strict AFL recall is 0.12–0.31, because most AFL units are predicted AFIB.
+- **Disposition:** The plan change and the AF/AFL merge are team decisions. The AI wrote them into the PRD before the predictions. _to fill in._
+- **Verification:** All 10 raw-model hashes and the feature-model manifest were re-checked before prediction. The raw-model smoke test uses Shaoxing development records only. _My own checks: to fill in._
+
+### Entry 17 — Figures
+
+- **Date:** 2026-11-28.
+- **Prompt:** "Yes, make these plots."
+- **Contribution:** The AI wrote `src/make_figures.py` and produced five figures in `results/figures/` (`66b63bc`):
+  - fig1: R3 vs T for the main models (development, Shaoxing test and Ningbo panels);
+  - fig1b: R3 vs T for every model in all runs;
+  - fig2: per-class recall;
+  - fig3: confusion matrices;
+  - fig4: the raw–feature gap G(T) and ΔG.
+  
+  The AI inspected the rendered images itself and fixed overlapping labels and the legend.
+- **Disposition:** _to fill in._
+- **Verification:** The figures are drawn only from the committed result CSVs. _My own checks: to fill in._
+
+### Entry 18 — VCM v3 (observed evidence, bounded claim, provenance)
+
+- **Date:** 2026-11-28.
+- **Prompt:** "Put every result into the VCM."
+- **Contribution:** The AI wrote VCM §9–12 (`af3dcf5`) and left §1–8 unchanged:
+  - **§9:** the runs, the controls, the R3 tables, parts 1–3, Ningbo, the verdicts and the §6 triggers. The verdict at both sites: part 1 weakened, part 2 supported, part 3 supported.
+  - **§10:** a bounded claim. Part 3's "supported" rests only on the 2 s CNN result. The CNN is behind M_feat at every other window, and the F1 check shows that M_raw loses performance at short windows.
+  - **§11:** provenance.
+  - **§12:** the v2 → v3 rationale (amendments 7–15).
+  
+  The AI also flagged that the §6 visual inspection of short SI crops has not been done.
+- **Disposition:** _to fill in (in particular, whether §10 matches my own reading of the results)._
+- **Verification:** Every number in §9 was taken from the committed result files. _My own checks: to fill in._
+
+### Entry 19 — This appendix
+
+- **Date:** 2026-11-28.
+- **Prompt:** "Update AI use."
+- **Contribution:** The AI drafted Entries 8–18 from the two session transcripts (2026-11-25 and 2026-11-28) and the git log, and retitled the file for the final project.
+- **Disposition / verification:** _to fill in._
