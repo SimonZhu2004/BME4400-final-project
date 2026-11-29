@@ -1,0 +1,149 @@
+{
+  "split": "ningbo",
+  "units": 31368,
+  "windows": [
+    2,
+    4,
+    6,
+    8,
+    10
+  ],
+  "files": {
+    "T2": {
+      "path": "results/features/tables/features_ningbo_T2.csv",
+      "sha256": "44e01ee241e62191f0e942bc9d697117c278ecef204a2d249a068f3f55118950",
+      "rows": 31368,
+      "nan_counts": {
+        "hr": 5854,
+        "rr_sdnn": 21435,
+        "rr_rmssd": 21435,
+        "rr_pnn50": 21435,
+        "rr_range": 21435,
+        "rr_cv": 21435,
+        "p_consistency_II": 5854,
+        "p_consistency_V1": 5854,
+        "af_power_ratio_II": 0,
+        "af_dom_freq_II": 0,
+        "af_peak_ratio_II": 0,
+        "af_power_ratio_V1": 0,
+        "af_dom_freq_V1": 0,
+        "af_peak_ratio_V1": 0,
+        "r_amp_II": 148,
+        "r_amp_V1": 148
+      },
+      "rpeaks_lt2": 5854,
+      "rpeaks_lt3": 21435
+    },
+    "T4": {
+      "path": "results/features/tables/features_ningbo_T4.csv",
+      "sha256": "1681f4e9161f3ad44fbafa8b8f85232632cd677d5edff28a385d90af741a7312",
+      "rows": 31368,
+      "nan_counts": {
+        "hr": 153,
+        "rr_sdnn": 374,
+        "rr_rmssd": 374,
+        "rr_pnn50": 374,
+        "rr_range": 374,
+        "rr_cv": 374,
+        "p_consistency_II": 153,
+        "p_consistency_V1": 153,
+        "af_power_ratio_II": 0,
+        "af_dom_freq_II": 0,
+        "af_peak_ratio_II": 0,
+        "af_power_ratio_V1": 0,
+        "af_dom_freq_V1": 0,
+        "af_peak_ratio_V1": 0,
+        "r_amp_II": 93,
+        "r_amp_V1": 93
+      },
+      "rpeaks_lt2": 153,
+      "rpeaks_lt3": 374
+    },
+    "T6": {
+      "path": "results/features/tables/features_ningbo_T6.csv",
+      "sha256": "f0a4a10038573404e1cfb5589fd574b95e2932b1a0fc05dc271c4f80e27606d2",
+      "rows": 31368,
+      "nan_counts": {
+        "hr": 120,
+        "rr_sdnn": 160,
+        "rr_rmssd": 160,
+        "rr_pnn50": 160,
+        "rr_range": 160,
+        "rr_cv": 160,
+        "p_consistency_II": 120,
+        "p_consistency_V1": 120,
+        "af_power_ratio_II": 0,
+        "af_dom_freq_II": 0,
+        "af_peak_ratio_II": 0,
+        "af_power_ratio_V1": 0,
+        "af_dom_freq_V1": 0,
+        "af_peak_ratio_V1": 0,
+        "r_amp_II": 70,
+        "r_amp_V1": 70
+      },
+      "rpeaks_lt2": 120,
+      "rpeaks_lt3": 160
+    },
+    "T8": {
+      "path": "results/features/tables/features_ningbo_T8.csv",
+      "sha256": "e8f5897fd56d61afbf39230d7bc7fca350f65decfe4d3f896252718521f2bb62",
+      "rows": 31368,
+      "nan_counts": {
+        "hr": 97,
+        "rr_sdnn": 136,
+        "rr_rmssd": 136,
+        "rr_pnn50": 136,
+        "rr_range": 136,
+        "rr_cv": 136,
+        "p_consistency_II": 97,
+        "p_consistency_V1": 97,
+        "af_power_ratio_II": 0,
+        "af_dom_freq_II": 0,
+        "af_peak_ratio_II": 0,
+        "af_power_ratio_V1": 0,
+        "af_dom_freq_V1": 0,
+        "af_peak_ratio_V1": 0,
+        "r_amp_II": 67,
+        "r_amp_V1": 67
+      },
+      "rpeaks_lt2": 97,
+      "rpeaks_lt3": 136
+    },
+    "T10": {
+      "path": "results/features/tables/features_ningbo_T10.csv",
+      "sha256": "20fb698ddaddd59bbdcabee937bc9ac9046f765a27497bef300ad9621e2c0ea5",
+      "rows": 31368,
+      "nan_counts": {
+        "hr": 80,
+        "rr_sdnn": 117,
+        "rr_rmssd": 117,
+        "rr_pnn50": 117,
+        "rr_range": 117,
+        "rr_cv": 117,
+        "p_consistency_II": 80,
+        "p_consistency_V1": 80,
+        "af_power_ratio_II": 0,
+        "af_dom_freq_II": 0,
+        "af_peak_ratio_II": 0,
+        "af_power_ratio_V1": 0,
+        "af_dom_freq_V1": 0,
+        "af_peak_ratio_V1": 0,
+        "r_amp_II": 58,
+        "r_amp_V1": 58
+      },
+      "rpeaks_lt2": 80,
+      "rpeaks_lt3": 117
+    }
+  },
+  "elapsed_s": 99,
+  "workers": 7,
+  "git_commit": "3b23bb1f30966d538796f3b85b2aa1819c5c98b6",
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.3.5",
+    "scipy": "1.18.1",
+    "neurokit2": "0.3.0",
+    "scikit-learn": "1.7.2"
+  },
+  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O"
+}
