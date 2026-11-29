@@ -1,0 +1,28 @@
+{
+  "script": "src/predict_ningbo.py",
+  "step": "PRD \u00a75 C5 (amendments 13, 14, 15)",
+  "git": {
+    "commit": "c86ee3c9904c019df7f4730d6104700b0739bef6",
+    "dirty": false
+  },
+  "models": {
+    "model_jinze": "results/models/manifest_dev.json",
+    "model_simon (raw signal)": "results_shaoxing_raw/model_manifest.json"
+  },
+  "r3_classes": [
+    "SI",
+    "AF/AFL (AFIB and AFL combined)"
+  ],
+  "n_boot": 2000,
+  "seed": 4400,
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "torch": "2.14.1"
+  },
+  "device": "cpu",
+  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "seconds": 1313.4
+}

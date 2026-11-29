@@ -1,0 +1,70 @@
+{
+  "site": "Ningbo (31,368 units; R3 over SI and AF/AFL, AFIB and AFL combined, amendment 15)",
+  "part1_window_loss": {
+    "verdict": "weakened",
+    "non_increasing_10_to_2": {
+      "M_feat": true,
+      "M_raw": false
+    },
+    "L2_ci_above_0": {
+      "M_feat": true,
+      "M_raw": false
+    },
+    "L(2)_M_feat": [
+      0.35614475690478586,
+      0.34030567267348216,
+      0.37146896867968565
+    ],
+    "L(2)_M_raw": [
+      -0.053668818863081724,
+      -0.0680956105116116,
+      -0.038861773595347926
+    ]
+  },
+  "part2_SI_vs_AF_AFL_M_feat": {
+    "verdict": "supported",
+    "drops": {
+      "SI": 0.5704493526275705,
+      "AF/AFL": 0.14184016118200138
+    },
+    "SI_minus_AF/AFL": [
+      0.4286091914455691,
+      0.39787801583278637,
+      0.45867525090061306
+    ],
+    "note": "AFIB and AFL combined (amendment 15): judged as drop_SI > drop_AF/AFL"
+  },
+  "part3_raw_vs_features": {
+    "verdict": "supported",
+    "dG": [
+      0.4098135757678676,
+      0.3881725213126781,
+      0.43199133196628026
+    ],
+    "G_by_T": {
+      "2": 0.2664778060179319,
+      "4": -0.1362411939907635,
+      "6": -0.04466094850431457,
+      "8": -0.10859299754431706,
+      "10": -0.14333576974993567
+    }
+  },
+  "F1_check (does not decide)": {
+    "part1": "supported",
+    "part2": "supported",
+    "part3": "supported"
+  },
+  "secondary_and_exploratory_part1 (do not decide)": {
+    "M_HR": "supported",
+    "LR": "supported",
+    "MLP": "supported",
+    "MiniRocket": "supported",
+    "RF": "supported",
+    "SVM": "supported"
+  },
+  "caveats": [
+    "Models trained on the 7,909 Shaoxing development units (amendment 13), not all 9,887.",
+    "Ningbo has no AFIB-coded record; its AFL code very likely includes atrial fibrillation, so AFIB and AFL are combined (amendments 14, 15).",
+    "M_raw carries the deviations of amendment 7 (single seed, fixed final epochs)."
+  ]
+}
