@@ -23,5 +23,6 @@ dependencies:
   - neurokit2=0.3.0     # R peaks and wave delineation for the feature table
   - pytorch=2.14.1      # 1D CNN; conda-forge picks a CUDA build on machines with an NVIDIA GPU
   - sktime=0.40.1       # MiniRocket
+  - numba=0.62.1        # needed by sktime's MiniRocket transform (PRD amendment 15)
   - pytest=9.2.0
   - ipykernel=7.4.0
