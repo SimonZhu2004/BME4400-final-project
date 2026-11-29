@@ -270,23 +270,140 @@ Part 3 (raw vs features):
 
 _What did the declared analysis actually produce?_
 
-> _Not applicable at this version — no analysis has been run yet._
+Version v3, 2026-11-28. Every number below comes from committed result files; full tables are linked in §11. Intervals are 95% paired, class-stratified bootstrap intervals over test units (2,000 resamples, seed 4400). "Development CV" is the pooled out-of-fold result on the 7,909 development units and decides nothing.
+
+**9.1 What was run, and by whom.** Three separate runs produced results on the same frozen split (PRD amendments 7, 11, 12):
+
+| Run | Models | Where | Role |
+|---|---|---|---|
+| **model_jinze** | M_feat (gradient boosting, main), M_HR (floor), LR, MLP (secondary), RF, SVM (exploratory, added after development results were seen) | `results/cv/`, `results/models/`, `results/shaoxing_test/`, `results/ningbo/` | PRD Stage A, B and Ningbo |
+| **model_simon (raw signal)** | M_raw = 1D CNN (main), MiniRocket (secondary) | `results_shaoxing_raw/` | PRD Stage A and B, with the deviations of amendment 7 |
+| **model_simon (features)** | GB, LR, RF, SVM, PCA+KNN on the same 16 features, own grids | `results_shaoxing_feature_models/` | separate run; reported, decides nothing (amendment 12) |
+
+The §9 rule uses M_feat from model_jinze and M_raw from model_simon (raw signal). Ningbo was predicted with the same frozen Stage B models (amendment 13); model_simon (features) has no model files in the repository and was not run on Ningbo.
+
+**9.2 Controls (PRD §8).**
+
+| Control | Result |
+|---|---|
+| Negative control: M_feat on shuffled labels, T = 10, development CV | R3 = 0.158 (chance ≈ 0.17): **pass** |
+| Floor: M_feat and M_raw above M_HR at 10 s (development CV) | 0.737 and 0.774 vs 0.350: **pass** |
+| Majority class (always SB) | R3 = 0: **pass** |
+| Positive control: M_HR macro recall over SR / SB / ST ≥ 0.90 | **failed (0.716)** and **removed** after it failed (amendment 10): the six-class M_HR assigns most SR units (median 74 bpm) to SI (72 bpm). Heart rate itself separates SR / SB / ST (60 / 100 bpm rule on our estimate: 0.979 / 0.944 / 0.986) |
+| Heart-rate check (§6): within 5 bpm of `VentricularRate` for ≥ 95% at 10 s | **failed (94.2%)**; proceeded under amendment 5 |
+
+**9.3 R3 by window (primary measure).** Shaoxing: R3 = mean recall of SI, AFIB, AFL. Ningbo: AFIB has 0 units, and AFIB and AFL are combined into one class AF/AFL, so R3 = mean recall of SI and AF/AFL (amendments 14, 15).
+
+| Model (run) | Site | 2 s | 4 s | 6 s | 8 s | 10 s |
+|---|---|---|---|---|---|---|
+| **M_feat** (jinze) | dev CV | 0.465 | 0.626 | 0.690 | 0.700 | 0.737 |
+| | Shaoxing test | 0.451 [0.401, 0.501] | 0.647 [0.591, 0.699] | 0.667 [0.617, 0.715] | 0.723 [0.675, 0.771] | 0.758 [0.710, 0.803] |
+| | Ningbo | 0.520 [0.508, 0.532] | 0.713 [0.700, 0.727] | 0.780 [0.766, 0.794] | 0.813 [0.800, 0.826] | 0.876 [0.865, 0.886] |
+| **M_raw** (simon, raw) | dev CV | 0.687 | 0.739 | 0.760 | 0.771 | 0.774 |
+| | Shaoxing test | 0.734 [0.684, 0.780] | 0.561 [0.515, 0.608] | 0.625 [0.577, 0.676] | 0.691 [0.642, 0.740] | 0.734 [0.683, 0.784] |
+| | Ningbo | 0.786 [0.773, 0.800] | 0.577 [0.567, 0.588] | 0.735 [0.722, 0.749] | 0.705 [0.691, 0.719] | 0.732 [0.719, 0.746] |
+| M_HR (jinze, floor) | Shaoxing test | 0.234 | 0.265 | 0.321 | 0.326 | 0.326 |
+| | Ningbo | 0.278 | 0.341 | 0.350 | 0.392 | 0.397 |
+| LR (jinze) | Shaoxing test / Ningbo, 2 s and 10 s | 0.538 / 0.569 | | | | 0.754 / 0.873 |
+| MLP (jinze) | same | 0.485 / 0.566 | | | | 0.771 / 0.888 |
+| RF (jinze, exploratory) | same | 0.441 / 0.451 | | | | 0.762 / 0.886 |
+| SVM (jinze, exploratory) | same | 0.351 / 0.390 | | | | 0.702 / 0.819 |
+| MiniRocket (simon, raw) | same | 0.593 / 0.596 | | | | 0.708 / 0.710 |
+| GB (simon, features) | Shaoxing test | 0.437 | 0.642 | 0.667 | 0.721 | 0.757 |
+| SVM (simon, features) | Shaoxing test | 0.568 | 0.689 | 0.717 | 0.744 | 0.774 |
+| PCA+KNN (simon, features) | Shaoxing test | 0.330 | 0.472 | 0.542 | 0.552 | 0.547 |
+
+Agreement between the two feature runs on the Shaoxing test set: LR is identical at every window; GB and M_feat differ by at most 0.014 R3.
+
+**9.4 Part 1, window loss** L(T) = R3(10 s) − R3(T).
+
+| | Shaoxing test L(2 s) | Ningbo L(2 s) | R3 non-increasing 10 → 2 s? |
+|---|---|---|---|
+| M_feat | 0.307 [0.256, 0.358] | 0.356 [0.340, 0.371] | yes, at both sites |
+| M_raw | 0.000 [−0.049, 0.051] | −0.054 [−0.068, −0.039] | no: R3 at 2 s is above 4 s at both sites |
+| F1 version (L_F1(2 s)), M_feat / M_raw | 0.292 / 0.215, both intervals above 0 | 0.343 / 0.151, both above 0 | — |
+
+Every secondary and exploratory model loses R3 from 10 s to 2 s at both sites (L(2 s) from 0.11 for MiniRocket to 0.43 for RF; all intervals above 0).
+
+**9.5 Part 2, which rhythm loses most** (M_feat, drop_c = recall_c(10 s) − recall_c(2 s)).
+
+| | SI | AFIB | AFL (Ningbo: AF/AFL) | SI − AFL |
+|---|---|---|---|---|
+| Shaoxing test | 0.595 [0.481, 0.697] | 0.202 [0.157, 0.250] | 0.125 [0.034, 0.227] | 0.470 [0.321, 0.617] |
+| Ningbo | 0.570 [0.539, 0.599] | — (0 units) | 0.142 [0.133, 0.151] | 0.429 [0.398, 0.459] |
+
+SI recall of M_feat at 10 s is 0.81 (Shaoxing) and 0.82 (Ningbo) and falls to 0.22 / 0.25 at 2 s, where most SI units are predicted SR or SB.
+
+**9.6 Part 3, raw vs features** G(T) = R3(M_raw, T) − R3(M_feat, T).
+
+| | G(2 s) | G(4 s) | G(6 s) | G(8 s) | G(10 s) | ΔG = G(2) − G(10) | ΔG, F1 version |
+|---|---|---|---|---|---|---|---|
+| Shaoxing test | 0.283 | −0.086 | −0.042 | −0.032 | −0.024 | 0.307 [0.235, 0.376] | 0.077 [0.015, 0.139] |
+| Ningbo | 0.266 | −0.136 | −0.045 | −0.108 | −0.144 | 0.410 [0.388, 0.432] | 0.192 [0.175, 0.209] |
+
+G is negative (M_feat ahead) at every window except 2 s, at both sites. The positive ΔG comes from the single 2-s CNN, which at both sites predicts many units as SI or atrial classes: at 2 s its SR recall is 0.46 (Shaoxing) / 0.44 (Ningbo), its AFL recall 0.81 at Shaoxing and its AF/AFL recall 0.99 at Ningbo, and its F1-3 at Shaoxing is 0.50 against R3 0.73. In development CV the CNN already showed this pattern at 10 s (SR recall 0.40). Only seed 4400 exists (amendment 7), so how much of this is the seed cannot be measured.
+
+**9.7 Ningbo (external site).**
+
+- **Units:** 31,368 after the pre-registered C3 rule (SR 5,846, SB 11,883, ST 4,881, SI 1,313, AFIB 0, AFL 7,445). The format matches Shaoxing: 12 leads in the same order, 1000/mV, 500 Hz, 5,000 samples. Dropped: 1,305 units with an all-zero lead, 2 duplicates, and 45 signals identical to Shaoxing units.
+- **Labels:** none of the 34,905 part-2 headers carries the AFIB code; 7,615 carry the flutter code (22%, vs 4.4% flutter at Shaoxing). Without merging, the main models' flutter recall at Ningbo is 0.12–0.31 because most of these units are predicted AFIB. With AFIB and AFL combined (amendment 15), AF/AFL recall is 0.93 (M_feat, 10 s).
+- **Site gap**, R3 over SI and AF/AFL with the same merge at both sites: within ±0.05 for every model and window. Every interval includes 0 except RF at 2 s (0.050 [0.002, 0.101]).
+- **§9 at Ningbo:** part 1 weakened, part 2 supported, part 3 supported, the same verdicts as at Shaoxing.
+
+**9.8 §9 verdicts.**
+
+| Part | Shaoxing test (decides) | Ningbo (reported beside) | F1 check (does not decide) |
+|---|---|---|---|
+| 1. R3 falls as the window shortens, for both main models | **weakened** (holds for M_feat; M_raw's 2-s R3 equals its 10-s R3) | weakened (same pattern) | supported at both sites |
+| 2. drop_SI > drop_AFIB > drop_AFL (M_feat) | **supported** | supported (SI > AF/AFL) | supported |
+| 3. ΔG > 0 (raw model loses less) | **supported**, but only through G(2 s) | supported, same pattern | supported |
+
+**9.9 §6 revision triggers.**
+
+- SI recall at 10 s near M_HR's: **not reached** (development CV: M_feat 0.82, M_HR 0.47).
+- CNN not above M_HR at 10 s: **not reached** (0.774 vs 0.350).
+- Visual inspection of 30 short SI crops: **not done**. The SI-at-2-s result is therefore not yet separated into "label no longer fits the crop" and "model failure" (§5).
+- Heart-rate check: **reached and failed** (94.2%); handled in §12 (amendment 5).
+- §8 result in the weaken region: **reached for part 1.** §10 is written to match; the rule in §8 is unchanged.
 
 ## 10. Evidence-supported bounded claim
 
 _What can you now assert, bounded to what you actually examined?_
 
-> _Not applicable at this version — no analysis has been run yet._
+On 12-lead resting ECGs from Shaoxing (1,978 held-out records), with Ningbo (31,368 records) as an external site:
+
+1. **Feature-table models lose a lot of recall on SI, AFIB and AFL as the window shrinks from 10 s to 2 s.** For the main feature model (gradient boosting on 16 rhythm features), R3 falls from 0.76 to 0.45 at Shaoxing and from 0.88 to 0.52 at Ningbo, monotonically, with intervals well clear of 0. Every other feature model (LR, MLP, RF, SVM, in both feature runs) shows the same fall. **Part 1 as stated (both main models) is weakened**, because the raw-signal CNN does not show it in R3.
+2. **Sinus irregularity carries most of that loss.** For the main feature model, SI recall drops by about 0.6 from 10 s to 2 s at both sites, AFIB by 0.2 and AFL (Ningbo: AF/AFL) by 0.13–0.14. The order SI > AFIB > AFL held at Shaoxing, and SI > AF/AFL at Ningbo. **Part 2 is supported.** Whether this is the model failing or a 10-s SI label no longer fitting a 2-s crop is not separated (the planned visual check was not done).
+3. **Raw vs features: supported by the rule, but not in the form the claim intended.** ΔG > 0 with its interval above 0 at both sites, so part 3 is formally supported. The raw-signal CNN, however, is **behind** the feature model at 4, 6, 8 and 10 s at both sites. It is ahead only at 2 s, where its R3 is high because it labels many records SI or atrial (low SR recall, low F1). The evidence therefore supports "this 2-s CNN keeps higher recall on SI and the atrial classes than the 2-s feature model, at the cost of many false positives". It does **not** support "raw-signal models lose less as the window shortens" across the grid. The CNN was trained with one seed and deviates from the plan (amendment 7), so this result is about this CNN.
+4. **The pattern transfers from Shaoxing to Ningbo**: the same frozen models give site gaps within ±0.05 R3, after combining AFIB and AFL at Ningbo, where the flutter code very likely also covers atrial fibrillation.
+
+The nonclaims of §4 stand. In addition, nothing here supports a claim about the separate recognition of AFIB and AFL at Ningbo, about the CNN with other seeds or training settings, or about which feature model is best (RF, SVM and model_simon (features) were not part of the plan).
 
 ## 11. Verification / provenance note
 
 _How would someone else confirm this?_
 
-> _Not applicable at this version — no analysis has been run yet._
+- **Order of commits** (`git log`): VCM v2 and PRD → split (`366c087`) → development feature tables (`623244a`) → raw-signal run incl. Shaoxing test (`e3699ab`, Simon) → PRD amendments 7–11 (`74961e8`) → Stage A results (`de6af37`) → frozen feature models, `results/models/manifest_dev.json` (`124f597`) → test feature tables (`78acd77`) → Shaoxing test results (`067c258`) → model_simon (features) run (`9e9823a`) → amendment 12 (`8f40efb`) → amendment 13 (`cf00ac7`) → Ningbo unit list and check (`7194b32`) → amendment 14 and Ningbo feature tables (`a6af55d`) → amendment 15 (`c86ee3c`) → Ningbo results (`c04e0ee`) → figures (`66b63bc`).
+- **Reproduce** (from `FinalProject/`, `bme4400-final` environment, data in `~/bme4191_ecg/`): `python src/train_features.py` (Stage A; a second run gave identical metrics) → `python src/freeze_feature_models.py` (two refits gave byte-identical model files) → `python src/features.py --split test` → `python src/predict_test.py` → `python src/combine_runs.py` → `python src/ningbo_units.py` → `python src/features.py --split ningbo` → `python src/predict_ningbo.py` → `python src/make_figures.py`. `predict_test.py` and `predict_ningbo.py` refuse to run a second time.
+- **Checks built in:** split and feature-table SHA-256 against committed manifests; model SHA-256 against `manifest_dev.json` and `results_shaoxing_raw/model_manifest.json` before any test or Ningbo prediction; no test or Ningbo record in development; the combined table re-derives the Shaoxing bootstrap intervals and asserts they match. `pytest tests/` (30 tests).
+- **Result files:** `results/shaoxing_test/model_comparison.md` and `decision.json` (Shaoxing, §9), `results/shaoxing_test/all_runs_comparison.md` (all three runs), `results/ningbo/model_comparison.md` and `decision.json` (Ningbo), `results/ningbo/unit_check.json`, `results/figures/fig1–fig4`.
+- **Not reproducible from this repository:** model_simon (features) — its model files and development CV outputs were not uploaded. The CNN is reproducible only within the tolerance of PyTorch's non-strict determinism (amendment 7).
 
 ## 12. Revision rationale
 
 _What changed since the previous version, and what caused it?_
+
+v2 → v3 (2026-11-28): evidence added (§9–11). §1–8 are the v2 contract and are not edited; the changes below were recorded as PRD amendments 7–15 before the step they affect was run, unless stated otherwise.
+
+- **Raw-signal models run out of order (amendment 7).** A teammate's script trained and tested M_raw and MiniRocket, including the Shaoxing test set, before the feature models' Stage A. The results are kept as the one Shaoxing test of those models. Deviations from §8 and the PRD: no 10% early-stopping set in the final CNN fit, one seed (no 3-seed spread, §8.5), a different Ridge grid for MiniRocket, unpinned SciPy / PyTorch versions. Consequence: the raw-model test results were seen before the feature models were tuned; the feature models' grid and selection rule were already fixed (PRD §5, 2026-11-25).
+- **Model files in the repository (amendment 8)**; MLP class balancing fixed as resampling up to the largest class (amendment 9).
+- **Positive control removed after it failed (amendment 10).** Stated as a change made after seeing the result; diagnosis in §9.2.
+- **RF and SVM added after development results were seen (amendment 11):** exploratory only.
+- **A second feature-model run (amendment 12)**, by a teammate, tested on the same Shaoxing test set with its own grids. Reported as model_simon (features); decides nothing. The feature models' test set has therefore been predicted by two runs.
+- **§8.2 external test changed (amendment 13):** Ningbo is predicted with the Stage B models (trained on the 7,909 development units), not with models refit on all 9,887 Shaoxing units. Team decision, before any Ningbo file was read by this project. The part-2 files were already on disk from another project; this project first read them after the change was committed.
+- **§8.4 at Ningbo (amendments 14, 15):** Ningbo has no AFIB-coded unit (found at the label-only check, before any prediction). By the existing < 30-unit rule AFIB left Ningbo's R3; the team then decided, still before any prediction, to combine AFIB and AFL into one class AF/AFL at Ningbo, because Ningbo very likely codes atrial fibrillation as flutter. The unmerged result is reported as secondary.
+- **Unchanged:** the §2 claim, the §8.4 rules at Shaoxing, the windows, the split, the folds, the 16 features.
+- **Why:** to record the evidence and every deviation from the v2 plan, so a reader can see which results followed the contract and which did not.
 
 **Feature-table amendments (2026-11-25, development set only, no model fitted; PRD amendments 2–4):**
 - **Heart rate is 60 / mean RR**, not the median, because `VentricularRate` is a mean rate. With the median, 90.1% of development units were within 5 bpm of it at 10 s; with the mean, 94.2%.
