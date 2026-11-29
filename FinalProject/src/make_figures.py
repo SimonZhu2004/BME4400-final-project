@@ -102,7 +102,7 @@ def fig1(allr, nb):
             else:
                 n = nb["cmp"][nb["cmp"].model == m].sort_values("T")
                 line(ax, W, n.R3.to_numpy(), m, n.R3_lo95.to_numpy(), n.R3_hi95.to_numpy(), end_label=False)
-        ax.set_title(title + (" (R3 over SI, AFL; AFIB has 0 units)" if title.startswith("Ningbo") else ""), loc="left")
+        ax.set_title(title + ("\nR3 over SI and AF/AFL (AFIB, AFL combined)" if title.startswith("Ningbo") else ""), loc="left")
         if ax is axes[0]:
             ax.legend(loc="lower right", fontsize=9)
         style_axes(ax, "R3 (mean recall of SI, AFIB, AFL)" if ax is axes[0] else None)
@@ -144,13 +144,19 @@ def fig2(allr, nb):
             line(ax, W, r[f"test_recall_{c}"].to_numpy(), m, label=f"{m}, Shaoxing", end_label=False)
             if nb is not None:
                 n = nb["cmp"][nb["cmp"].model == m].sort_values("T")
-                if n[f"recall_{c}"].notna().all():
-                    line(ax, W, n[f"recall_{c}"].to_numpy(), m, label=f"{m}, Ningbo", dashed=True, end_label=False)
-        ax.set_title(c + ("  (in R3)" if c in ("SI", "AFIB", "AFL") else ""), loc="left")
+                col = {"AFL": "recall_AF/AFL", "AFIB": None}.get(c, f"recall_{c}")
+                if col is not None:
+                    line(ax, W, n[col].to_numpy(), m, label=f"{m}, Ningbo", dashed=True, end_label=False)
+        title = c + ("  (in R3)" if c in ("SI", "AFIB", "AFL") else "")
+        if nb is not None and c == "AFL":
+            title += "\nNingbo dashed: AF/AFL combined"
+        if nb is not None and c == "AFIB":
+            title += "\nNingbo: 0 units"
+        ax.set_title(title, loc="left")
         style_axes(ax, "Recall" if c in ("SR", "SI") else None)
         if c not in ("SI", "AFIB", "AFL"):
             ax.set_xlabel("")
-    axes.flat[0].legend(loc="lower right", fontsize=8.5)
+    axes.flat[0].legend(loc="lower right", fontsize=8.5, handlelength=3.5, numpoints=1)
     fig.suptitle("Per-class recall by window length, main models" + (" (solid: Shaoxing test, dashed: Ningbo)" if nb else ", Shaoxing test set"),
                  x=0.01, ha="left", fontsize=12, fontweight="bold", color=TEXT)
     fig.tight_layout()
@@ -203,9 +209,8 @@ def fig4(bs, nb):
         ax.errorbar(g.Tn, g.estimate, yerr=[g.estimate - g.lo95, g.hi95 - g.estimate], fmt="o", color=TEXT,
                     ecolor=TEXT2, elinewidth=1.5, capsize=4, markersize=6, zorder=3)
         d = b[(b.quantity == "dG") & (b.model == "M_raw-M_feat")].iloc[0]
-        ax.set_title(f"{site}", loc="left")
-        ax.text(0.02, 0.97, f"ΔG = G(2 s) − G(10 s) = {d.estimate:.3f}  (95%: {d.lo95:.3f} to {d.hi95:.3f})",
-                transform=ax.transAxes, va="top", fontsize=9, color=TEXT)
+        ax.set_title(f"{site}\nΔG = G(2 s) − G(10 s) = {d.estimate:.3f}  (95%: {d.lo95:.3f} to {d.hi95:.3f})",
+                     loc="left")
         style_axes(ax, "G(T) = R3(M_raw) − R3(M_feat)" if site.startswith("Shaoxing") else None, ylim=None)
     fig.suptitle("Raw − feature gap by window length", x=0.01, ha="left", fontsize=12, fontweight="bold", color=TEXT)
     fig.text(0.01, -0.02, "Above 0: the raw-signal CNN has higher R3. Bars: 95% paired bootstrap intervals. "
