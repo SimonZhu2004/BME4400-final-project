@@ -3,10 +3,10 @@
     python src/combine_runs.py
 
 Three separate runs predicted the same 1,978 Shaoxing test units:
-    run 1  src/train_features.py + src/predict_test.py      M_HR, M_feat, LR, MLP, RF, SVM   results/shaoxing_test/
-    run 2  train_shaoxing_raw_models.py (Simon)              CNN (M_raw), MiniRocket          results_shaoxing_raw/
-    run 3  Simon's feature-model run                         lr, rf, gb, pca_knn, svm         results_shaoxing_feature_models/
-Run 1 and 2 are the PRD B3 results (amendments 7, 9, 11). Run 3 is a separate run on the same 16 features
+    model_jinze               src/train_features.py + predict_test.py  M_HR, M_feat, LR, MLP, RF, SVM  results/shaoxing_test/
+    model_simon (raw signal)  train_shaoxing_raw_models.py             CNN (M_raw), MiniRocket         results_shaoxing_raw/
+    model_simon (features)    Simon's feature-model run                lr, rf, gb, pca_knn, svm        results_shaoxing_feature_models/
+The first two are the PRD B3 results (amendments 7, 9, 11). model_simon (features) is a separate run on the same 16 features
 with its own grids and its own copy of the test tables; it is reported beside them and decides nothing.
 
 Reads only committed prediction files (no model, no signal, no feature table). Intervals: the same paired,
@@ -29,7 +29,7 @@ import train_features as TF  # noqa: E402
 
 RUN3 = ecg_io.REPO / "results_shaoxing_feature_models"
 RUN3_NAMES = {"gb": "GB", "lr": "LR", "rf": "RF", "svm": "SVM", "pca_knn": "PCA+KNN"}
-RUN_LABEL = {1: "run 1 (features, PRD B3)", 2: "run 2 (raw signal, PRD B3)", 3: "run 3 (features, separate)"}
+RUN_LABEL = {1: "model_jinze", 2: "model_simon (raw signal)", 3: "model_simon (features)"}
 
 
 def load_predictions(y: np.ndarray, records: pd.Series) -> tuple[dict, dict]:
@@ -112,14 +112,15 @@ def markdown(out: pd.DataFrame) -> str:
     head = "| Run | Model | " + " | ".join(f"{T} s" for T in W) + " |\n|---|---|" + "---|" * len(W)
     L = ["# All Shaoxing test-set results, by run", "",
          "Every result in this project on the same 1,978 Shaoxing test units, from **three separate runs**:", "",
-         "- **Run 1** (`src/train_features.py`, `src/predict_test.py`): feature models; PRD B3. M_feat is the main "
-         "feature model, M_HR the floor, LR and MLP secondary, RF and SVM exploratory (amendment 11).",
-         "- **Run 2** (`train_shaoxing_raw_models.py`): raw-signal models; PRD B3 under amendment 7. M_raw (CNN) is the "
-         "main raw model, MiniRocket secondary.",
-         "- **Run 3** (Simon's feature-model run, `results_shaoxing_feature_models/`): the same 16 features and split, "
-         "its own grids, model selection and copy of the test tables; a separate run, reported beside the others, "
-         "decides nothing (amendment 12). GB is the same model family as M_feat.", "",
-         "The PRD §9 decision uses run 1 (M_feat) and run 2 (M_raw) only (`model_comparison.md`, `decision.json`). "
+         "- **model_jinze** (`src/train_features.py`, `src/predict_test.py`): feature models; PRD B3. M_feat is the "
+         "main feature model, M_HR the floor, LR and MLP secondary, RF and SVM exploratory (amendment 11).",
+         "- **model_simon (raw signal)** (`train_shaoxing_raw_models.py`, `results_shaoxing_raw/`): PRD B3 under "
+         "amendment 7. M_raw (CNN) is the main raw model, MiniRocket secondary.",
+         "- **model_simon (features)** (`results_shaoxing_feature_models/`): the same 16 features and split, its own "
+         "grids, model selection and copy of the test tables; a separate run, reported beside the others, decides "
+         "nothing (amendment 12). GB is the same model family as M_feat.", "",
+         "The PRD §9 decision uses M_feat from model_jinze and M_raw from model_simon (raw signal) only "
+         "(`model_comparison.md`, `decision.json`). "
          "R3 = mean recall of SI, AFIB, AFL. Intervals: paired, class-stratified bootstrap over test units, "
          "2,000 resamples, seed 4400, the same resamples for every run.", ""]
 
@@ -127,7 +128,7 @@ def markdown(out: pd.DataFrame) -> str:
         L.extend([f"## {title}", "", head])
         for run, m in order:
             c = out[(out.run == run) & (out.model == m)].set_index("T")
-            L.append(f"| {run} | {m} | " + " | ".join(fn(c.loc[T]) for T in W) + " |")
+            L.append(f"| {RUN_LABEL[run]} | {m} | " + " | ".join(fn(c.loc[T]) for T in W) + " |")
         L.append("")
 
     section("Test R3 (95% interval)", lambda r: f"{f(r.test_R3)} ({f(r.test_R3_lo95)}–{f(r.test_R3_hi95)})")
@@ -140,7 +141,7 @@ def markdown(out: pd.DataFrame) -> str:
     for run, m in order:
         for T in (2, 10):
             r = out[(out.run == run) & (out.model == m) & (out["T"] == T)].iloc[0]
-            L.append(f"| {run} | {m} | {T} s | " + " | ".join(f(r[f'test_recall_{c}']) for c in TF.CLASSES) + " |")
+            L.append(f"| {RUN_LABEL[run]} | {m} | {T} s | " + " | ".join(f(r[f'test_recall_{c}']) for c in TF.CLASSES) + " |")
     L.append("")
     return "\n".join(L)
 

@@ -106,8 +106,8 @@ python src/predict_test.py            # B3: predict the test set once -> results
 `results/shaoxing_test/model_comparison.md` holds every model's development-CV
 and test-set results and the PRD §9 decision.
 `python src/combine_runs.py` writes `results/shaoxing_test/all_runs_comparison.md`:
-every test result of the project, labelled by run (ours, Simon's raw-signal run,
-Simon's separate feature-model run; PRD amendment 12). `predict_test.py` refuses to run
+every test result of the project, labelled by run (model_jinze, model_simon (raw signal),
+model_simon (features); PRD amendment 12). `predict_test.py` refuses to run
 if `results/shaoxing_test/predictions.csv` already exists: the test set is
 predicted once.
 
