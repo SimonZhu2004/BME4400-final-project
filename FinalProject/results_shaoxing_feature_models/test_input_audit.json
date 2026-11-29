@@ -1,0 +1,117 @@
+{
+  "2": {
+    "path": "C:\\Users\\simon\\ZHY_WORK\\wustl\\BME4400\\final project\\features\\tables\\features_test_T2.csv",
+    "sha256": "876068b84db7765e271484c46e6ede5bae87fc1d3ca1438001902454e1a895d8",
+    "rows": 1978,
+    "nan_counts": {
+      "hr": 372,
+      "rr_sdnn": 1322,
+      "rr_rmssd": 1322,
+      "rr_pnn50": 1322,
+      "rr_range": 1322,
+      "rr_cv": 1322,
+      "p_consistency_II": 372,
+      "p_consistency_V1": 372,
+      "af_power_ratio_II": 0,
+      "af_dom_freq_II": 0,
+      "af_peak_ratio_II": 0,
+      "af_power_ratio_V1": 0,
+      "af_dom_freq_V1": 0,
+      "af_peak_ratio_V1": 0,
+      "r_amp_II": 4,
+      "r_amp_V1": 4
+    }
+  },
+  "4": {
+    "path": "C:\\Users\\simon\\ZHY_WORK\\wustl\\BME4400\\final project\\features\\tables\\features_test_T4.csv",
+    "sha256": "0d33b77f2a40454aa1d47ffbe7bb3a96b8332511e1358b05f4c05e94a735e529",
+    "rows": 1978,
+    "nan_counts": {
+      "hr": 4,
+      "rr_sdnn": 13,
+      "rr_rmssd": 13,
+      "rr_pnn50": 13,
+      "rr_range": 13,
+      "rr_cv": 13,
+      "p_consistency_II": 4,
+      "p_consistency_V1": 4,
+      "af_power_ratio_II": 0,
+      "af_dom_freq_II": 0,
+      "af_peak_ratio_II": 0,
+      "af_power_ratio_V1": 0,
+      "af_dom_freq_V1": 0,
+      "af_peak_ratio_V1": 0,
+      "r_amp_II": 2,
+      "r_amp_V1": 2
+    }
+  },
+  "6": {
+    "path": "C:\\Users\\simon\\ZHY_WORK\\wustl\\BME4400\\final project\\features\\tables\\features_test_T6.csv",
+    "sha256": "2e9e4087112f39ab5472ca47e09b8567af85dc26eb82f141379d099636e204fe",
+    "rows": 1978,
+    "nan_counts": {
+      "hr": 3,
+      "rr_sdnn": 4,
+      "rr_rmssd": 4,
+      "rr_pnn50": 4,
+      "rr_range": 4,
+      "rr_cv": 4,
+      "p_consistency_II": 3,
+      "p_consistency_V1": 3,
+      "af_power_ratio_II": 0,
+      "af_dom_freq_II": 0,
+      "af_peak_ratio_II": 0,
+      "af_power_ratio_V1": 0,
+      "af_dom_freq_V1": 0,
+      "af_peak_ratio_V1": 0,
+      "r_amp_II": 2,
+      "r_amp_V1": 2
+    }
+  },
+  "8": {
+    "path": "C:\\Users\\simon\\ZHY_WORK\\wustl\\BME4400\\final project\\features\\tables\\features_test_T8.csv",
+    "sha256": "7c1f67578aaa58e7456784c73b0d836f8bad72d18881a395fcfcd1fd73371ac6",
+    "rows": 1978,
+    "nan_counts": {
+      "hr": 3,
+      "rr_sdnn": 3,
+      "rr_rmssd": 3,
+      "rr_pnn50": 3,
+      "rr_range": 3,
+      "rr_cv": 3,
+      "p_consistency_II": 3,
+      "p_consistency_V1": 3,
+      "af_power_ratio_II": 0,
+      "af_dom_freq_II": 0,
+      "af_peak_ratio_II": 0,
+      "af_power_ratio_V1": 0,
+      "af_dom_freq_V1": 0,
+      "af_peak_ratio_V1": 0,
+      "r_amp_II": 2,
+      "r_amp_V1": 2
+    }
+  },
+  "10": {
+    "path": "C:\\Users\\simon\\ZHY_WORK\\wustl\\BME4400\\final project\\features\\tables\\features_test_T10.csv",
+    "sha256": "d5b5e433dd1fd342fd06cc7bc06b31b3c3e7a62f8db040186ea35308f5dfa0db",
+    "rows": 1978,
+    "nan_counts": {
+      "hr": 3,
+      "rr_sdnn": 3,
+      "rr_rmssd": 3,
+      "rr_pnn50": 3,
+      "rr_range": 3,
+      "rr_cv": 3,
+      "p_consistency_II": 3,
+      "p_consistency_V1": 3,
+      "af_power_ratio_II": 0,
+      "af_dom_freq_II": 0,
+      "af_peak_ratio_II": 0,
+      "af_power_ratio_V1": 0,
+      "af_dom_freq_V1": 0,
+      "af_peak_ratio_V1": 0,
+      "r_amp_II": 2,
+      "r_amp_V1": 2
+    }
+  }
+}

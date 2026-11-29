@@ -1,0 +1,962 @@
+{
+  "lr_2s": {
+    "path": "models/lr_2s.joblib",
+    "sha256": "704f452d0a7b7a95de527ff846475b3ec907d6bfab71a7d2436aa99c16fb29c8",
+    "model": "lr",
+    "seconds": 2,
+    "best_parameters": {
+      "model__C": 0.01,
+      "model__class_weight": "balanced"
+    },
+    "features": [
+      "hr",
+      "rr_sdnn",
+      "rr_rmssd",
+      "rr_pnn50",
+      "rr_range",
+      "rr_cv",
+      "p_consistency_II",
+      "p_consistency_V1",
+      "af_power_ratio_II",
+      "af_dom_freq_II",
+      "af_peak_ratio_II",
+      "af_power_ratio_V1",
+      "af_dom_freq_V1",
+      "af_peak_ratio_V1",
+      "r_amp_II",
+      "r_amp_V1"
+    ],
+    "classes": [
+      "SR",
+      "SB",
+      "ST",
+      "SI",
+      "AFIB",
+      "AFL"
+    ],
+    "development_rows": 7909
+  },
+  "rf_2s": {
+    "path": "models/rf_2s.joblib",
+    "sha256": "bd81c6502b47b0b94ffe57736866e8d9b5c70e9212eb2b5b0215319beed53da1",
+    "model": "rf",
+    "seconds": 2,
+    "best_parameters": {
+      "model__max_depth": 12,
+      "model__max_features": "sqrt",
+      "model__min_samples_leaf": 3,
+      "model__n_estimators": 200
+    },
+    "features": [
+      "hr",
+      "rr_sdnn",
+      "rr_rmssd",
+      "rr_pnn50",
+      "rr_range",
+      "rr_cv",
+      "p_consistency_II",
+      "p_consistency_V1",
+      "af_power_ratio_II",
+      "af_dom_freq_II",
+      "af_peak_ratio_II",
+      "af_power_ratio_V1",
+      "af_dom_freq_V1",
+      "af_peak_ratio_V1",
+      "r_amp_II",
+      "r_amp_V1"
+    ],
+    "classes": [
+      "SR",
+      "SB",
+      "ST",
+      "SI",
+      "AFIB",
+      "AFL"
+    ],
+    "development_rows": 7909
+  },
+  "gb_2s": {
+    "path": "models/gb_2s.joblib",
+    "sha256": "7324381be9be7dda3462ea4ce81c24f6acb3698a808b6ec96a8dda0e41300e74",
+    "model": "gb",
+    "seconds": 2,
+    "best_parameters": {
+      "model__l2_regularization": 1.0,
+      "model__learning_rate": 0.05,
+      "model__max_iter": 200,
+      "model__max_leaf_nodes": 15
+    },
+    "features": [
+      "hr",
+      "rr_sdnn",
+      "rr_rmssd",
+      "rr_pnn50",
+      "rr_range",
+      "rr_cv",
+      "p_consistency_II",
+      "p_consistency_V1",
+      "af_power_ratio_II",
+      "af_dom_freq_II",
+      "af_peak_ratio_II",
+      "af_power_ratio_V1",
+      "af_dom_freq_V1",
+      "af_peak_ratio_V1",
+      "r_amp_II",
+      "r_amp_V1"
+    ],
+    "classes": [
+      "SR",
+      "SB",
+      "ST",
+      "SI",
+      "AFIB",
+      "AFL"
+    ],
+    "development_rows": 7909
+  },
+  "pca_knn_2s": {
+    "path": "models/pca_knn_2s.joblib",
+    "sha256": "16ff7dff12820c8c380050c9429203db8db77dee0c721981e2d7fdaaf81ef6d8",
+    "model": "pca_knn",
+    "seconds": 2,
+    "best_parameters": {
+      "model__n_neighbors": 5,
+      "model__p": 2,
+      "model__weights": "distance",
+      "pca__n_components": 0.95
+    },
+    "features": [
+      "hr",
+      "rr_sdnn",
+      "rr_rmssd",
+      "rr_pnn50",
+      "rr_range",
+      "rr_cv",
+      "p_consistency_II",
+      "p_consistency_V1",
+      "af_power_ratio_II",
+      "af_dom_freq_II",
+      "af_peak_ratio_II",
+      "af_power_ratio_V1",
+      "af_dom_freq_V1",
+      "af_peak_ratio_V1",
+      "r_amp_II",
+      "r_amp_V1"
+    ],
+    "classes": [
+      "SR",
+      "SB",
+      "ST",
+      "SI",
+      "AFIB",
+      "AFL"
+    ],
+    "development_rows": 7909
+  },
+  "svm_2s": {
+    "path": "models/svm_2s.joblib",
+    "sha256": "4d4f85070b068ac2d3f49d79c304058886baaae9c82a5b68714d2491006a11c3",
+    "model": "svm",
+    "seconds": 2,
+    "best_parameters": {
+      "model__C": 0.1,
+      "model__gamma": "scale",
+      "model__kernel": "rbf"
+    },
+    "features": [
+      "hr",
+      "rr_sdnn",
+      "rr_rmssd",
+      "rr_pnn50",
+      "rr_range",
+      "rr_cv",
+      "p_consistency_II",
+      "p_consistency_V1",
+      "af_power_ratio_II",
+      "af_dom_freq_II",
+      "af_peak_ratio_II",
+      "af_power_ratio_V1",
+      "af_dom_freq_V1",
+      "af_peak_ratio_V1",
+      "r_amp_II",
+      "r_amp_V1"
+    ],
+    "classes": [
+      "SR",
+      "SB",
+      "ST",
+      "SI",
+      "AFIB",
+      "AFL"
+    ],
+    "development_rows": 7909
+  },
+  "lr_4s": {
+    "path": "models/lr_4s.joblib",
+    "sha256": "ed843e1576e0a389a2a8ecc203eecf23aced06f8717d4aab1ab6d8cf0ce7586d",
+    "model": "lr",
+    "seconds": 4,
+    "best_parameters": {
+      "model__C": 0.01,
+      "model__class_weight": "balanced"
+    },
+    "features": [
+      "hr",
+      "rr_sdnn",
+      "rr_rmssd",
+      "rr_pnn50",
+      "rr_range",
+      "rr_cv",
+      "p_consistency_II",
+      "p_consistency_V1",
+      "af_power_ratio_II",
+      "af_dom_freq_II",
+      "af_peak_ratio_II",
+      "af_power_ratio_V1",
+      "af_dom_freq_V1",
+      "af_peak_ratio_V1",
+      "r_amp_II",
+      "r_amp_V1"
+    ],
+    "classes": [
+      "SR",
+      "SB",
+      "ST",
+      "SI",
+      "AFIB",
+      "AFL"
+    ],
+    "development_rows": 7909
+  },
+  "rf_4s": {
+    "path": "models/rf_4s.joblib",
+    "sha256": "d11853f829f7e1569e5992a7a2a7b4f96f1744a3b8bff4b39521dce204d0715d",
+    "model": "rf",
+    "seconds": 4,
+    "best_parameters": {
+      "model__max_depth": 12,
+      "model__max_features": 0.75,
+      "model__min_samples_leaf": 3,
+      "model__n_estimators": 400
+    },
+    "features": [
+      "hr",
+      "rr_sdnn",
+      "rr_rmssd",
+      "rr_pnn50",
+      "rr_range",
+      "rr_cv",
+      "p_consistency_II",
+      "p_consistency_V1",
+      "af_power_ratio_II",
+      "af_dom_freq_II",
+      "af_peak_ratio_II",
+      "af_power_ratio_V1",
+      "af_dom_freq_V1",
+      "af_peak_ratio_V1",
+      "r_amp_II",
+      "r_amp_V1"
+    ],
+    "classes": [
+      "SR",
+      "SB",
+      "ST",
+      "SI",
+      "AFIB",
+      "AFL"
+    ],
+    "development_rows": 7909
+  },
+  "gb_4s": {
+    "path": "models/gb_4s.joblib",
+    "sha256": "245809311a1459bebe629fe2d8ae2aeb356f5cf3ac67adb4cacfe2755b47fdbc",
+    "model": "gb",
+    "seconds": 4,
+    "best_parameters": {
+      "model__l2_regularization": 1.0,
+      "model__learning_rate": 0.05,
+      "model__max_iter": 200,
+      "model__max_leaf_nodes": 15
+    },
+    "features": [
+      "hr",
+      "rr_sdnn",
+      "rr_rmssd",
+      "rr_pnn50",
+      "rr_range",
+      "rr_cv",
+      "p_consistency_II",
+      "p_consistency_V1",
+      "af_power_ratio_II",
+      "af_dom_freq_II",
+      "af_peak_ratio_II",
+      "af_power_ratio_V1",
+      "af_dom_freq_V1",
+      "af_peak_ratio_V1",
+      "r_amp_II",
+      "r_amp_V1"
+    ],
+    "classes": [
+      "SR",
+      "SB",
+      "ST",
+      "SI",
+      "AFIB",
+      "AFL"
+    ],
+    "development_rows": 7909
+  },
+  "pca_knn_4s": {
+    "path": "models/pca_knn_4s.joblib",
+    "sha256": "bcb35c9ea5d24ddd62c75f4f3d15202d86572e551ec999507df12a3c1170d636",
+    "model": "pca_knn",
+    "seconds": 4,
+    "best_parameters": {
+      "model__n_neighbors": 5,
+      "model__p": 2,
+      "model__weights": "distance",
+      "pca__n_components": 0.95
+    },
+    "features": [
+      "hr",
+      "rr_sdnn",
+      "rr_rmssd",
+      "rr_pnn50",
+      "rr_range",
+      "rr_cv",
+      "p_consistency_II",
+      "p_consistency_V1",
+      "af_power_ratio_II",
+      "af_dom_freq_II",
+      "af_peak_ratio_II",
+      "af_power_ratio_V1",
+      "af_dom_freq_V1",
+      "af_peak_ratio_V1",
+      "r_amp_II",
+      "r_amp_V1"
+    ],
+    "classes": [
+      "SR",
+      "SB",
+      "ST",
+      "SI",
+      "AFIB",
+      "AFL"
+    ],
+    "development_rows": 7909
+  },
+  "svm_4s": {
+    "path": "models/svm_4s.joblib",
+    "sha256": "cdc00d3b784040091fd927e3c3329b2b616c71ffd768d160d5f90735a80bb3f3",
+    "model": "svm",
+    "seconds": 4,
+    "best_parameters": {
+      "model__C": 0.1,
+      "model__gamma": "scale",
+      "model__kernel": "rbf"
+    },
+    "features": [
+      "hr",
+      "rr_sdnn",
+      "rr_rmssd",
+      "rr_pnn50",
+      "rr_range",
+      "rr_cv",
+      "p_consistency_II",
+      "p_consistency_V1",
+      "af_power_ratio_II",
+      "af_dom_freq_II",
+      "af_peak_ratio_II",
+      "af_power_ratio_V1",
+      "af_dom_freq_V1",
+      "af_peak_ratio_V1",
+      "r_amp_II",
+      "r_amp_V1"
+    ],
+    "classes": [
+      "SR",
+      "SB",
+      "ST",
+      "SI",
+      "AFIB",
+      "AFL"
+    ],
+    "development_rows": 7909
+  },
+  "lr_6s": {
+    "path": "models/lr_6s.joblib",
+    "sha256": "2f5497bff88dc1445fc6548768a479ce0b566ffe66b4364f9d96bcfa76184ca1",
+    "model": "lr",
+    "seconds": 6,
+    "best_parameters": {
+      "model__C": 0.01,
+      "model__class_weight": "balanced"
+    },
+    "features": [
+      "hr",
+      "rr_sdnn",
+      "rr_rmssd",
+      "rr_pnn50",
+      "rr_range",
+      "rr_cv",
+      "p_consistency_II",
+      "p_consistency_V1",
+      "af_power_ratio_II",
+      "af_dom_freq_II",
+      "af_peak_ratio_II",
+      "af_power_ratio_V1",
+      "af_dom_freq_V1",
+      "af_peak_ratio_V1",
+      "r_amp_II",
+      "r_amp_V1"
+    ],
+    "classes": [
+      "SR",
+      "SB",
+      "ST",
+      "SI",
+      "AFIB",
+      "AFL"
+    ],
+    "development_rows": 7909
+  },
+  "rf_6s": {
+    "path": "models/rf_6s.joblib",
+    "sha256": "1f92e63e9b767c5f0a995a61d8f12bff3eaeef997d3e3be7ea31b81174ad047a",
+    "model": "rf",
+    "seconds": 6,
+    "best_parameters": {
+      "model__max_depth": 12,
+      "model__max_features": "sqrt",
+      "model__min_samples_leaf": 3,
+      "model__n_estimators": 200
+    },
+    "features": [
+      "hr",
+      "rr_sdnn",
+      "rr_rmssd",
+      "rr_pnn50",
+      "rr_range",
+      "rr_cv",
+      "p_consistency_II",
+      "p_consistency_V1",
+      "af_power_ratio_II",
+      "af_dom_freq_II",
+      "af_peak_ratio_II",
+      "af_power_ratio_V1",
+      "af_dom_freq_V1",
+      "af_peak_ratio_V1",
+      "r_amp_II",
+      "r_amp_V1"
+    ],
+    "classes": [
+      "SR",
+      "SB",
+      "ST",
+      "SI",
+      "AFIB",
+      "AFL"
+    ],
+    "development_rows": 7909
+  },
+  "gb_6s": {
+    "path": "models/gb_6s.joblib",
+    "sha256": "9a94105dda113b06a8486d192acb48dfa419dd54bc40e51b9d84c91935569bdd",
+    "model": "gb",
+    "seconds": 6,
+    "best_parameters": {
+      "model__l2_regularization": 0.0,
+      "model__learning_rate": 0.05,
+      "model__max_iter": 200,
+      "model__max_leaf_nodes": 15
+    },
+    "features": [
+      "hr",
+      "rr_sdnn",
+      "rr_rmssd",
+      "rr_pnn50",
+      "rr_range",
+      "rr_cv",
+      "p_consistency_II",
+      "p_consistency_V1",
+      "af_power_ratio_II",
+      "af_dom_freq_II",
+      "af_peak_ratio_II",
+      "af_power_ratio_V1",
+      "af_dom_freq_V1",
+      "af_peak_ratio_V1",
+      "r_amp_II",
+      "r_amp_V1"
+    ],
+    "classes": [
+      "SR",
+      "SB",
+      "ST",
+      "SI",
+      "AFIB",
+      "AFL"
+    ],
+    "development_rows": 7909
+  },
+  "pca_knn_6s": {
+    "path": "models/pca_knn_6s.joblib",
+    "sha256": "e42f967aca1470890985873e5fe8cdb0d6be2f428501e5d30f2c5dca6fe570ae",
+    "model": "pca_knn",
+    "seconds": 6,
+    "best_parameters": {
+      "model__n_neighbors": 5,
+      "model__p": 2,
+      "model__weights": "distance",
+      "pca__n_components": 0.95
+    },
+    "features": [
+      "hr",
+      "rr_sdnn",
+      "rr_rmssd",
+      "rr_pnn50",
+      "rr_range",
+      "rr_cv",
+      "p_consistency_II",
+      "p_consistency_V1",
+      "af_power_ratio_II",
+      "af_dom_freq_II",
+      "af_peak_ratio_II",
+      "af_power_ratio_V1",
+      "af_dom_freq_V1",
+      "af_peak_ratio_V1",
+      "r_amp_II",
+      "r_amp_V1"
+    ],
+    "classes": [
+      "SR",
+      "SB",
+      "ST",
+      "SI",
+      "AFIB",
+      "AFL"
+    ],
+    "development_rows": 7909
+  },
+  "svm_6s": {
+    "path": "models/svm_6s.joblib",
+    "sha256": "0fbcfea2d0cddf8af074f56581f28283ec59827bae3f7829cf953cf5b4c4ef5c",
+    "model": "svm",
+    "seconds": 6,
+    "best_parameters": {
+      "model__C": 1.0,
+      "model__gamma": 0.01,
+      "model__kernel": "rbf"
+    },
+    "features": [
+      "hr",
+      "rr_sdnn",
+      "rr_rmssd",
+      "rr_pnn50",
+      "rr_range",
+      "rr_cv",
+      "p_consistency_II",
+      "p_consistency_V1",
+      "af_power_ratio_II",
+      "af_dom_freq_II",
+      "af_peak_ratio_II",
+      "af_power_ratio_V1",
+      "af_dom_freq_V1",
+      "af_peak_ratio_V1",
+      "r_amp_II",
+      "r_amp_V1"
+    ],
+    "classes": [
+      "SR",
+      "SB",
+      "ST",
+      "SI",
+      "AFIB",
+      "AFL"
+    ],
+    "development_rows": 7909
+  },
+  "lr_8s": {
+    "path": "models/lr_8s.joblib",
+    "sha256": "fa8271e53f7c879344dcd19243381525484b32d7511a618e7b467cdad503d81e",
+    "model": "lr",
+    "seconds": 8,
+    "best_parameters": {
+      "model__C": 0.1,
+      "model__class_weight": "balanced"
+    },
+    "features": [
+      "hr",
+      "rr_sdnn",
+      "rr_rmssd",
+      "rr_pnn50",
+      "rr_range",
+      "rr_cv",
+      "p_consistency_II",
+      "p_consistency_V1",
+      "af_power_ratio_II",
+      "af_dom_freq_II",
+      "af_peak_ratio_II",
+      "af_power_ratio_V1",
+      "af_dom_freq_V1",
+      "af_peak_ratio_V1",
+      "r_amp_II",
+      "r_amp_V1"
+    ],
+    "classes": [
+      "SR",
+      "SB",
+      "ST",
+      "SI",
+      "AFIB",
+      "AFL"
+    ],
+    "development_rows": 7909
+  },
+  "rf_8s": {
+    "path": "models/rf_8s.joblib",
+    "sha256": "10d5b3717df55cbeada7f8b0087594d6744a0e87f1f130229f5bfd61bf9cc86c",
+    "model": "rf",
+    "seconds": 8,
+    "best_parameters": {
+      "model__max_depth": 12,
+      "model__max_features": 0.75,
+      "model__min_samples_leaf": 3,
+      "model__n_estimators": 200
+    },
+    "features": [
+      "hr",
+      "rr_sdnn",
+      "rr_rmssd",
+      "rr_pnn50",
+      "rr_range",
+      "rr_cv",
+      "p_consistency_II",
+      "p_consistency_V1",
+      "af_power_ratio_II",
+      "af_dom_freq_II",
+      "af_peak_ratio_II",
+      "af_power_ratio_V1",
+      "af_dom_freq_V1",
+      "af_peak_ratio_V1",
+      "r_amp_II",
+      "r_amp_V1"
+    ],
+    "classes": [
+      "SR",
+      "SB",
+      "ST",
+      "SI",
+      "AFIB",
+      "AFL"
+    ],
+    "development_rows": 7909
+  },
+  "gb_8s": {
+    "path": "models/gb_8s.joblib",
+    "sha256": "d8b3e1b2734371c3e1700bf16b88b81c827d3edcb47bb8127124b11679a9fb53",
+    "model": "gb",
+    "seconds": 8,
+    "best_parameters": {
+      "model__l2_regularization": 1.0,
+      "model__learning_rate": 0.05,
+      "model__max_iter": 200,
+      "model__max_leaf_nodes": 15
+    },
+    "features": [
+      "hr",
+      "rr_sdnn",
+      "rr_rmssd",
+      "rr_pnn50",
+      "rr_range",
+      "rr_cv",
+      "p_consistency_II",
+      "p_consistency_V1",
+      "af_power_ratio_II",
+      "af_dom_freq_II",
+      "af_peak_ratio_II",
+      "af_power_ratio_V1",
+      "af_dom_freq_V1",
+      "af_peak_ratio_V1",
+      "r_amp_II",
+      "r_amp_V1"
+    ],
+    "classes": [
+      "SR",
+      "SB",
+      "ST",
+      "SI",
+      "AFIB",
+      "AFL"
+    ],
+    "development_rows": 7909
+  },
+  "pca_knn_8s": {
+    "path": "models/pca_knn_8s.joblib",
+    "sha256": "75a9895a801276b8478bf5be5ade8834abe02a822d362550a7cc8f51166feba4",
+    "model": "pca_knn",
+    "seconds": 8,
+    "best_parameters": {
+      "model__n_neighbors": 5,
+      "model__p": 2,
+      "model__weights": "distance",
+      "pca__n_components": 0.95
+    },
+    "features": [
+      "hr",
+      "rr_sdnn",
+      "rr_rmssd",
+      "rr_pnn50",
+      "rr_range",
+      "rr_cv",
+      "p_consistency_II",
+      "p_consistency_V1",
+      "af_power_ratio_II",
+      "af_dom_freq_II",
+      "af_peak_ratio_II",
+      "af_power_ratio_V1",
+      "af_dom_freq_V1",
+      "af_peak_ratio_V1",
+      "r_amp_II",
+      "r_amp_V1"
+    ],
+    "classes": [
+      "SR",
+      "SB",
+      "ST",
+      "SI",
+      "AFIB",
+      "AFL"
+    ],
+    "development_rows": 7909
+  },
+  "svm_8s": {
+    "path": "models/svm_8s.joblib",
+    "sha256": "0ef30d8d6f1dbcd691a59b9650dec459808f1392b57cea208e8cda5080f394a9",
+    "model": "svm",
+    "seconds": 8,
+    "best_parameters": {
+      "model__C": 1.0,
+      "model__gamma": 0.01,
+      "model__kernel": "rbf"
+    },
+    "features": [
+      "hr",
+      "rr_sdnn",
+      "rr_rmssd",
+      "rr_pnn50",
+      "rr_range",
+      "rr_cv",
+      "p_consistency_II",
+      "p_consistency_V1",
+      "af_power_ratio_II",
+      "af_dom_freq_II",
+      "af_peak_ratio_II",
+      "af_power_ratio_V1",
+      "af_dom_freq_V1",
+      "af_peak_ratio_V1",
+      "r_amp_II",
+      "r_amp_V1"
+    ],
+    "classes": [
+      "SR",
+      "SB",
+      "ST",
+      "SI",
+      "AFIB",
+      "AFL"
+    ],
+    "development_rows": 7909
+  },
+  "lr_10s": {
+    "path": "models/lr_10s.joblib",
+    "sha256": "72e06757f9e653192a477635d58fcc13233f246651178f44a42baf704ae26646",
+    "model": "lr",
+    "seconds": 10,
+    "best_parameters": {
+      "model__C": 1.0,
+      "model__class_weight": "balanced"
+    },
+    "features": [
+      "hr",
+      "rr_sdnn",
+      "rr_rmssd",
+      "rr_pnn50",
+      "rr_range",
+      "rr_cv",
+      "p_consistency_II",
+      "p_consistency_V1",
+      "af_power_ratio_II",
+      "af_dom_freq_II",
+      "af_peak_ratio_II",
+      "af_power_ratio_V1",
+      "af_dom_freq_V1",
+      "af_peak_ratio_V1",
+      "r_amp_II",
+      "r_amp_V1"
+    ],
+    "classes": [
+      "SR",
+      "SB",
+      "ST",
+      "SI",
+      "AFIB",
+      "AFL"
+    ],
+    "development_rows": 7909
+  },
+  "rf_10s": {
+    "path": "models/rf_10s.joblib",
+    "sha256": "dc195f1ac4796522287bc4bef32c2903ce9fdc1551d0bd930f870176ee7fe3b5",
+    "model": "rf",
+    "seconds": 10,
+    "best_parameters": {
+      "model__max_depth": 12,
+      "model__max_features": 0.75,
+      "model__min_samples_leaf": 3,
+      "model__n_estimators": 200
+    },
+    "features": [
+      "hr",
+      "rr_sdnn",
+      "rr_rmssd",
+      "rr_pnn50",
+      "rr_range",
+      "rr_cv",
+      "p_consistency_II",
+      "p_consistency_V1",
+      "af_power_ratio_II",
+      "af_dom_freq_II",
+      "af_peak_ratio_II",
+      "af_power_ratio_V1",
+      "af_dom_freq_V1",
+      "af_peak_ratio_V1",
+      "r_amp_II",
+      "r_amp_V1"
+    ],
+    "classes": [
+      "SR",
+      "SB",
+      "ST",
+      "SI",
+      "AFIB",
+      "AFL"
+    ],
+    "development_rows": 7909
+  },
+  "gb_10s": {
+    "path": "models/gb_10s.joblib",
+    "sha256": "14135a6f0187796b761b89277d1280c51dd2af6a7590f2c08a28e678adc560a8",
+    "model": "gb",
+    "seconds": 10,
+    "best_parameters": {
+      "model__l2_regularization": 1.0,
+      "model__learning_rate": 0.05,
+      "model__max_iter": 200,
+      "model__max_leaf_nodes": 15
+    },
+    "features": [
+      "hr",
+      "rr_sdnn",
+      "rr_rmssd",
+      "rr_pnn50",
+      "rr_range",
+      "rr_cv",
+      "p_consistency_II",
+      "p_consistency_V1",
+      "af_power_ratio_II",
+      "af_dom_freq_II",
+      "af_peak_ratio_II",
+      "af_power_ratio_V1",
+      "af_dom_freq_V1",
+      "af_peak_ratio_V1",
+      "r_amp_II",
+      "r_amp_V1"
+    ],
+    "classes": [
+      "SR",
+      "SB",
+      "ST",
+      "SI",
+      "AFIB",
+      "AFL"
+    ],
+    "development_rows": 7909
+  },
+  "pca_knn_10s": {
+    "path": "models/pca_knn_10s.joblib",
+    "sha256": "4252c64746ffcdea3e9b19e44e3d2f710bfc584c891dd452e970eb16c0d9af15",
+    "model": "pca_knn",
+    "seconds": 10,
+    "best_parameters": {
+      "model__n_neighbors": 5,
+      "model__p": 2,
+      "model__weights": "distance",
+      "pca__n_components": 0.95
+    },
+    "features": [
+      "hr",
+      "rr_sdnn",
+      "rr_rmssd",
+      "rr_pnn50",
+      "rr_range",
+      "rr_cv",
+      "p_consistency_II",
+      "p_consistency_V1",
+      "af_power_ratio_II",
+      "af_dom_freq_II",
+      "af_peak_ratio_II",
+      "af_power_ratio_V1",
+      "af_dom_freq_V1",
+      "af_peak_ratio_V1",
+      "r_amp_II",
+      "r_amp_V1"
+    ],
+    "classes": [
+      "SR",
+      "SB",
+      "ST",
+      "SI",
+      "AFIB",
+      "AFL"
+    ],
+    "development_rows": 7909
+  },
+  "svm_10s": {
+    "path": "models/svm_10s.joblib",
+    "sha256": "9912e42aca227863d725377f833c621830a86149b9f155f7012953623716a175",
+    "model": "svm",
+    "seconds": 10,
+    "best_parameters": {
+      "model__C": 0.1,
+      "model__gamma": "scale",
+      "model__kernel": "rbf"
+    },
+    "features": [
+      "hr",
+      "rr_sdnn",
+      "rr_rmssd",
+      "rr_pnn50",
+      "rr_range",
+      "rr_cv",
+      "p_consistency_II",
+      "p_consistency_V1",
+      "af_power_ratio_II",
+      "af_dom_freq_II",
+      "af_peak_ratio_II",
+      "af_power_ratio_V1",
+      "af_dom_freq_V1",
+      "af_peak_ratio_V1",
+      "r_amp_II",
+      "r_amp_V1"
+    ],
+    "classes": [
+      "SR",
+      "SB",
+      "ST",
+      "SI",
+      "AFIB",
+      "AFL"
+    ],
+    "development_rows": 7909
+  }
+}
