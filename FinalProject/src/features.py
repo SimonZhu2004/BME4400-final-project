@@ -7,6 +7,7 @@ crop. One row per unit and window, 16 features (FEATURES, fixed order).
 Run from the repository root, in the bme4400-final environment:
     python src/features.py --split dev             # 7,909 development units (Stage A)
     python src/features.py --split test            # 1,978 test units (Stage B only; PRD §5 B3)
+    python src/features.py --split ningbo          # Ningbo units of results/ningbo/units.csv (PRD §5 C3, amendment 13)
 Options: --windows 2 4 6 8 10, --workers N, --limit N (first N units, for timing),
 --data-root ~/bme4191_ecg, --out DIR (default results/features/tables/ in the repository).
 
@@ -160,7 +161,7 @@ def _work(task):
     else:
         sig = ecg_io.load_figshare_signal(root, unit["file_name"])
     if ecg_io.signal_sha256(sig) != unit["signal_sha256"]:
-        raise RuntimeError(f"{unit['record']}: signal hash differs from results/splits/shaoxing_units.csv")
+        raise RuntimeError(f"{unit['record']}: signal hash differs from the unit list")
     return unit["record"], {T: crop_features(sig, T) for T in windows}
 
 
@@ -174,7 +175,7 @@ def _git_commit() -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", choices=["dev", "test"], required=True)
+    ap.add_argument("--split", choices=["dev", "test", "ningbo"], required=True)
     ap.add_argument("--windows", type=int, nargs="+", default=WINDOWS)
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     ap.add_argument("--limit", type=int, default=None, help="first N units only (timing runs; no manifest)")
@@ -189,12 +190,19 @@ def main() -> int:
 
     # Units of this split, with what is needed to load each signal
     splits = ecg_io.REPO / "results" / "splits"
-    units = {u["record"]: u for u in csv.DictReader((splits / "shaoxing_units.csv").open())}
-    fname = "shaoxing_dev_folds.csv" if a.split == "dev" else "shaoxing_test_ids.csv"
-    rows = list(csv.DictReader((splits / fname).open()))
-    manifest = ecg_io.read_parts_manifest()
-    diag = ecg_io.read_diagnostics(root)
-    for r in rows:
+    if a.split == "ningbo":
+        # PhysioNet part-2 records; label, folder and signal hash from the C3 unit list.
+        rows = list(csv.DictReader((ecg_io.REPO / "results" / "ningbo" / "units.csv").open()))
+        for r in rows:
+            r["source"] = "physionet_part1"   # same file layout and loader as part 1
+        units = None
+    else:
+        units = {u["record"]: u for u in csv.DictReader((splits / "shaoxing_units.csv").open())}
+        fname = "shaoxing_dev_folds.csv" if a.split == "dev" else "shaoxing_test_ids.csv"
+        rows = list(csv.DictReader((splits / fname).open()))
+        manifest = ecg_io.read_parts_manifest()
+        diag = ecg_io.read_diagnostics(root)
+    for r in ([] if units is None else rows):
         u = units[r["record"]]
         r["source"], r["signal_sha256"] = u["source"], u["signal_sha256"]
         r["folder"] = manifest[r["record"]]["folder"] if u["source"] == "physionet_part1" else ""
