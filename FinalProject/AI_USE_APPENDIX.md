@@ -355,3 +355,14 @@ All entries below used Claude Code (Claude Opus 5.5, model id `claude-opus-5-5`)
 - **Prompt:** "Update AI use."
 - **Contribution:** The AI drafted Entries 8–18 from the two session transcripts (2026-11-25 and 2026-11-28) and the git log, and retitled the file for the final project.
 - **Disposition / verification:** _to fill in._
+
+### Entry 20 — Raw-signal models (Simon's run)
+
+- **AI system / model:** ChatGPT 6.1 Sol (OpenAI), used by Simon. Not Claude Code.
+- **Date:** on or before 2026-11-26 (results committed in `e3699ab`, 2026-11-26).
+- **Purpose:** Write and run the training, preprocessing and test-set evaluation for the raw-signal models: the 1D CNN (M_raw, main raw-signal model) and MiniRocket (secondary).
+- **Inputs provided to the AI:** _to fill in by Simon._
+- **Prompts:** _to fill in by Simon._
+- **Contribution (as reported by Simon):** the script `train_shaoxing_raw_models.py` and the signal preprocessing it uses; its outputs are in `results_shaoxing_raw/` (CV results, frozen models, Shaoxing test predictions and metrics). `src/predict_ningbo.py` later reused its `preprocess_crop` and `build_cnn` unchanged (Entry 16).
+- **Disposition:** The run is kept as the single Shaoxing test of M_raw and MiniRocket. Its deviations from the plan are recorded in amendment 7: Stage A–B3 run before the feature models' Stage A, one CNN seed, no early-stopping split in the final fit, a different Ridge grid for MiniRocket, unpinned SciPy / PyTorch versions.
+- **Verification:** All 10 raw-model files were checked against `results_shaoxing_raw/model_manifest.json` before the Ningbo prediction (Entry 16). _Simon's own checks: to fill in._
